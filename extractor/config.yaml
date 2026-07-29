@@ -1,0 +1,6 @@
+incoming_root: incoming
+candidates_root: candidates
+state_file: extractor/state.json
+template_path: extractor/templates/knowledge_card.md
+candidate_filename: knowledge_card.md
+default_status: candidate
