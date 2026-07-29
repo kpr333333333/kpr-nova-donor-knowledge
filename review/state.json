@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "updated_at": null,
+  "queue": {
+    "pending": [],
+    "approved": [],
+    "rejected": []
+  },
+  "records": {},
+  "errors": {}
+}
