@@ -1,0 +1,49 @@
+sources:
+  - name: Anthropic Cookbook
+    url: https://github.com/anthropics/anthropic-cookbook
+    category: Agent / LLM
+    priority: 1
+    description: Practical examples and patterns for building with Anthropic models and tool workflows.
+    update_strategy: Monitor upstream releases and notable cookbook additions quarterly.
+
+  - name: SWE-agent
+    url: https://github.com/SWE-agent/SWE-agent
+    category: Agent / LLM
+    priority: 2
+    description: Open-source autonomous coding agent patterns and evaluation workflows.
+    update_strategy: Track release notes and inspect major workflow changes before adoption.
+
+  - name: Aider
+    url: https://github.com/Aider-AI/aider
+    category: Agent / LLM
+    priority: 3
+    description: Terminal-first AI pair programming patterns, prompts, and coding collaboration practices.
+    update_strategy: Review tagged releases and select changes that improve coding workflows.
+
+  - name: DSPy
+    url: https://github.com/stanfordnlp/dspy
+    category: Agent / LLM
+    priority: 4
+    description: Programmatic prompt optimization and compositional LLM pipeline techniques.
+    update_strategy: Review framework updates when prompt orchestration or optimization patterns change.
+
+  - name: OWASP Cheat Sheet Series
+    url: https://github.com/OWASP/CheatSheetSeries
+    category: Security
+    priority: 1
+    description: Practical security guidance for common application, API, and operational risks.
+    update_strategy: Track security-focused updates continuously and review monthly.
+
+  - name: Microsoft API Guidelines
+    url: https://github.com/microsoft/api-guidelines
+    category: Architecture
+    priority: 1
+    description: API design guidelines covering consistency, resource modeling, versioning, and lifecycle practices.
+    update_strategy: Review when API design or versioning decisions are being made.
+
+  - name: Cosmic Python
+    url: https://github.com/cosmicpython/book
+    category: Architecture
+    priority: 2
+    description: Domain-driven Python architecture patterns, dependency management, and maintainable application structure.
+    update_strategy: Revisit during architecture reviews or when layering boundaries need clarification.

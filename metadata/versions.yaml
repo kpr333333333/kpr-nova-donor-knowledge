@@ -1,0 +1,10 @@
+versions:
+  - version: 0.1.0
+    status: initial
+    date: 2026-07-29
+    summary: Initial donor knowledge structure with README, source catalog, and metadata records.
+    scope:
+      - README.md
+      - sources/sources.yaml
+      - metadata/changelog.md
+      - metadata/versions.yaml
