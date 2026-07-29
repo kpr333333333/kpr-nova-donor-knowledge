@@ -178,6 +178,64 @@ class BattleGateTests(unittest.TestCase):
             self.assertEqual(item["status"], "evaluated")
             self.assertEqual(item["verdict"], "PASS")
 
+    def test_adapter_error_does_not_break_battle_chain(self) -> None:
+        class BrokenAdapter:
+            name = "broken"
+            provider = "broken"
+            model_name = "broken-model"
+
+            def evaluate(self, request):
+                raise RuntimeError("adapter unavailable")
+
+        with tempfile.TemporaryDirectory() as temp_dir:
+            root = Path(temp_dir)
+            approved = root / "review" / "approved" / "2026-07-29" / "card" / "knowledge_card.md"
+            write_approved_card(approved, candidate_id="card-chain")
+            config = self.mod.load_config(root, battle_root=root / "battle", review_root=root / "review")
+            runtime = self.mod.load_runtime_config(config.config_path)
+            card = self.mod.parse_approved_card(approved)
+            request = self.mod.build_evaluation_request(
+                config=config,
+                runtime=runtime,
+                card=card,
+                created_date="2026-07-29",
+                source_path=approved,
+            )
+            result, errors, selected = self.mod.evaluate_card_with_chain(
+                card=card,
+                request=request,
+                adapters=[BrokenAdapter(), self.mod.build_adapter("mock", settings=runtime)],
+                runtime=runtime,
+            )
+            self.assertEqual(selected, "mock")
+            self.assertGreaterEqual(len(errors), 1)
+            self.assertEqual(result.model, "mock")
+            self.assertIn(result.verdict, {"PASS", "WARN", "REJECT"})
+
+    def test_config_file_reads_enabled_adapters(self) -> None:
+        with tempfile.TemporaryDirectory() as temp_dir:
+            root = Path(temp_dir)
+            config_path = root / "config.yaml"
+            config_path.write_text(
+                """enabled_adapters:
+  - kimi
+  - deepseek
+model_names:
+  kimi: kimi-k2
+  deepseek: deepseek-chat
+timeout_seconds: 45
+fallback_policy:
+  mode: mock
+  on_error: continue
+""",
+                encoding="utf-8",
+            )
+            runtime = self.mod.load_runtime_config(config_path)
+            self.assertEqual(runtime.enabled_adapters, ["kimi", "deepseek"])
+            self.assertEqual(runtime.model_names["deepseek"], "deepseek-chat")
+            self.assertEqual(runtime.timeout_seconds, 45)
+            self.assertEqual(runtime.fallback_policy["mode"], "mock")
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -5,12 +5,21 @@ import hashlib
 import json
 import re
 import tempfile
+from dataclasses import replace
 from dataclasses import dataclass
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
-from adapters import BattleAdapter, build_adapter
+from adapters import (
+    BattleAdapter,
+    BattleRuntimeConfig,
+    EvaluationCriteria,
+    EvaluationRequest,
+    EvaluationResult,
+    build_adapter,
+    build_adapter_chain,
+)
 
 
 UTC = timezone.utc
@@ -56,6 +65,7 @@ class BattleConfig:
     repo_root: Path
     review_root: Path
     battle_root: Path
+    config_path: Path
     queue_root: Path
     reports_root: Path
     state_path: Path
@@ -86,6 +96,7 @@ def load_config(repo_root: Path, battle_root: Path | None = None, review_root: P
         repo_root=repo_root,
         review_root=review_root,
         battle_root=battle_root,
+        config_path=battle_root / "config.yaml",
         queue_root=battle_root / "queue",
         reports_root=battle_root / "reports",
         state_path=battle_root / "state.json",
@@ -139,6 +150,56 @@ def load_state(path: Path) -> dict[str, Any]:
         if not isinstance(data["queue"][bucket], list):
             raise BattleError(f"state.json queue.{bucket} must be a list")
     return data
+
+
+def load_runtime_config(path: Path) -> BattleRuntimeConfig:
+    if not path.exists():
+        return BattleRuntimeConfig()
+    enabled_adapters: list[str] = []
+    model_names: dict[str, str] = {}
+    fallback_policy: dict[str, str] = {"mode": "mock", "on_error": "continue"}
+    timeout_seconds = 30
+    current_section: str | None = None
+    for raw_line in path.read_text(encoding="utf-8", errors="replace").splitlines():
+        stripped = raw_line.strip()
+        if not stripped or stripped.startswith("#"):
+            continue
+        if stripped.endswith(":") and not stripped.startswith("- "):
+            current_section = stripped[:-1]
+            continue
+        if stripped.startswith("- "):
+            enabled_adapters.append(stripped[2:].strip().strip('"'))
+            continue
+        if ":" not in stripped:
+            continue
+        key, value = stripped.split(":", 1)
+        key = key.strip()
+        value = value.strip().strip('"')
+        if key == "timeout_seconds":
+            try:
+                timeout_seconds = int(value)
+            except ValueError:
+                timeout_seconds = 30
+        elif current_section == "model_names":
+            model_names[key] = value
+        elif current_section == "fallback_policy":
+            fallback_policy[key] = value
+        elif key == "enabled_adapters" and value:
+            enabled_adapters.append(value)
+    if not enabled_adapters:
+        enabled_adapters = ["kimi", "deepseek", "qwen"]
+    model_names.setdefault("kimi", "kimi-k2")
+    model_names.setdefault("deepseek", "deepseek-chat")
+    model_names.setdefault("qwen", "qwen-plus")
+    model_names.setdefault("mock", "mock")
+    fallback_policy.setdefault("mode", "mock")
+    fallback_policy.setdefault("on_error", "continue")
+    return BattleRuntimeConfig(
+        enabled_adapters=enabled_adapters,
+        model_names=model_names,
+        timeout_seconds=timeout_seconds,
+        fallback_policy=fallback_policy,
+    )
 
 
 def load_simple_yaml_lines(text: str) -> dict[str, Any]:
@@ -204,6 +265,12 @@ def render_manifest(records: dict[str, dict[str, Any]]) -> str:
         lines.append("    status: " + yaml_scalar(item.get("status", "")))
         lines.append("    verdict: " + yaml_scalar(item.get("verdict", "")))
         lines.append("    adapter: " + yaml_scalar(item.get("adapter", "")))
+        lines.append("    provider: " + yaml_scalar(item.get("provider", "")))
+        lines.append("    model: " + yaml_scalar(item.get("model", "")))
+        lines.append("    confidence: " + yaml_scalar(item.get("confidence", "")))
+        lines.append("    timestamp: " + yaml_scalar(item.get("timestamp", "")))
+        lines.append("    fallback_used: " + yaml_scalar(item.get("fallback_used", False)))
+        lines.append("    fallback_reason: " + yaml_scalar(item.get("fallback_reason", "")))
         lines.append("    report_path: " + yaml_scalar(item.get("report_path", "")))
         lines.append("    queue_path: " + yaml_scalar(item.get("queue_path", "")))
         lines.append("    review_notes: " + yaml_scalar(item.get("review_notes", "")))
@@ -282,6 +349,56 @@ def queue_report_paths(config: BattleConfig, card: ApprovedCard, created_date: s
     queue_path = config.queue_root / created_date / card.id / "battle_candidate.json"
     report_dir = config.reports_root / created_date / card.id
     return queue_path, report_dir
+
+
+def build_evaluation_request(
+    config: BattleConfig,
+    runtime: BattleRuntimeConfig,
+    card: ApprovedCard,
+    created_date: str,
+    source_path: Path,
+) -> EvaluationRequest:
+    return EvaluationRequest(
+        knowledge_card=card,
+        source_metadata={
+            "id": card.id,
+            "source": card.source,
+            "source_url": card.source_url,
+            "commit": card.commit,
+            "category": card.category,
+            "pattern": card.pattern,
+            "created_date": created_date,
+            "related_areas": card.related_areas,
+            "status": card.status,
+            "source_path": str(source_path),
+        },
+        criteria=EvaluationCriteria(),
+        fallback_mode=runtime.fallback_policy.get("mode", "mock"),
+        timeout_seconds=runtime.timeout_seconds,
+    )
+
+
+def evaluate_card_with_chain(
+    *,
+    card: ApprovedCard,
+    request: EvaluationRequest,
+    adapters: list[BattleAdapter],
+    runtime: BattleRuntimeConfig,
+) -> tuple[EvaluationResult, list[dict[str, Any]], str]:
+    errors: list[dict[str, Any]] = []
+    for adapter in adapters:
+        try:
+            result = adapter.evaluate(request)
+            if adapter.name == "mock" and any(item.get("adapter") != "mock" for item in errors):
+                result = replace(result, fallback_used=True, fallback_reason="adapter chain fallback to mock")
+            return result, errors, adapter.name
+        except Exception as exc:
+            errors.append({"adapter": getattr(adapter, "name", "unknown"), "error": str(exc), "recorded_at": utc_now()})
+            continue
+    fallback_adapter = build_adapter("mock", settings=runtime)
+    fallback_result = fallback_adapter.evaluate(request)
+    fallback_result = replace(fallback_result, fallback_used=True, fallback_reason="all enabled adapters failed; mock fallback")
+    return fallback_result, errors, "mock"
 
 
 def load_or_init_state(path: Path) -> dict[str, Any]:
@@ -412,6 +529,12 @@ def render_report(card: ApprovedCard, record: dict[str, Any]) -> str:
         f"pattern: {card.pattern}",
         f"commit: {card.commit}",
         f"adapter: {record.get('adapter', '')}",
+        f"provider: {record.get('provider', '')}",
+        f"model: {record.get('model', '')}",
+        f"confidence: {record.get('confidence', '')}",
+        f"timestamp: {record.get('timestamp', '')}",
+        f"fallback_used: {record.get('fallback_used', False)}",
+        f"fallback_reason: {record.get('fallback_reason', '')}",
         f"date: {record.get('date', '')}",
         "",
         "checks:",
@@ -419,11 +542,15 @@ def render_report(card: ApprovedCard, record: dict[str, Any]) -> str:
         f"- correctness: {record.get('checks', {}).get('correctness', '')}",
         f"- duplication: {record.get('checks', {}).get('duplication', '')}",
         f"- risk: {record.get('checks', {}).get('risk', '')}",
+        f"- relevance_to_nova: {record.get('checks', {}).get('relevance_to_nova', '')}",
         "",
         f"verdict: {record.get('verdict', '')}",
         "",
         "review_notes:",
         record.get("review_notes", ""),
+        "",
+        "adapter_errors:",
+        json.dumps(record.get("adapter_errors", []), ensure_ascii=False, indent=2),
         "",
     ]
     return "\n".join(lines)
@@ -433,7 +560,8 @@ def evaluate_pending_queue(
     *,
     config: BattleConfig,
     state: dict[str, Any],
-    adapter: BattleAdapter,
+    adapters: list[BattleAdapter],
+    runtime: BattleRuntimeConfig,
 ) -> list[dict[str, Any]]:
     results: list[dict[str, Any]] = []
     for fingerprint in list(state["queue"].get("pending", [])):
@@ -451,14 +579,34 @@ def evaluate_pending_queue(
             continue
         try:
             card = parse_approved_card(source_path)
-            evaluation = adapter.evaluate(card)
+            request = build_evaluation_request(
+                config=config,
+                runtime=runtime,
+                card=card,
+                created_date=str(record.get("created_date", "")),
+                source_path=source_path,
+            )
+            evaluation, adapter_errors, selected_adapter = evaluate_card_with_chain(
+                card=card,
+                request=request,
+                adapters=adapters,
+                runtime=runtime,
+            )
             record.update(
                 {
                     "status": "evaluated",
-                    "verdict": evaluation["verdict"],
-                    "checks": evaluation["checks"],
-                    "review_notes": evaluation["review_notes"],
-                    "adapter": adapter.name,
+                    "verdict": evaluation.verdict,
+                    "reason": evaluation.reason,
+                    "checks": evaluation.checks,
+                    "review_notes": evaluation.reason,
+                    "adapter": evaluation.adapter or selected_adapter,
+                    "provider": evaluation.provider,
+                    "model": evaluation.model,
+                    "confidence": evaluation.confidence,
+                    "timestamp": evaluation.timestamp,
+                    "fallback_used": evaluation.fallback_used,
+                    "fallback_reason": evaluation.fallback_reason,
+                    "adapter_errors": adapter_errors,
                     "date": utc_now(),
                     "updated_at": utc_now(),
                 }
@@ -477,6 +625,7 @@ def evaluate_pending_queue(
                     {
                         "status": "evaluated",
                         "verdict": record["verdict"],
+                        "model": record["model"],
                         "report_path": str(report_md),
                         "evaluated_at": record["date"],
                     }
@@ -498,7 +647,14 @@ def evaluate_pending_queue(
                     "checks": record["checks"],
                     "verdict": record["verdict"],
                     "review_notes": record["review_notes"],
-                    "adapter": adapter.name,
+                    "adapter": record["adapter"],
+                    "provider": record["provider"],
+                    "model": record["model"],
+                    "confidence": record["confidence"],
+                    "timestamp": record["timestamp"],
+                    "fallback_used": record["fallback_used"],
+                    "fallback_reason": record["fallback_reason"],
+                    "adapter_errors": record.get("adapter_errors", []),
                     "date": record["date"],
                     "report_md": str(report_md),
                 },
@@ -522,7 +678,8 @@ def evaluate_pending_queue(
 def sync_battle_gate(config: BattleConfig, state: dict[str, Any] | None = None, adapter: BattleAdapter | None = None) -> dict[str, Any]:
     ensure_directories(config)
     state = state or load_or_init_state(config.state_path)
-    adapter = adapter or build_adapter("mock")
+    runtime = load_runtime_config(config.config_path)
+    adapters = [adapter] if adapter is not None else build_adapter_chain(runtime)
     state.setdefault("queue", {"pending": [], "completed": []})
     state.setdefault("records", {})
     state.setdefault("errors", {})
@@ -540,7 +697,7 @@ def sync_battle_gate(config: BattleConfig, state: dict[str, Any] | None = None, 
                 "recorded_at": utc_now(),
             }
             results.append({"status": "error", "artifact": str(card_path), "error": str(exc)})
-    results.extend(evaluate_pending_queue(config=config, state=state, adapter=adapter))
+    results.extend(evaluate_pending_queue(config=config, state=state, adapters=adapters, runtime=runtime))
     state["updated_at"] = utc_now()
     atomic_write_json(config.state_path, state)
     write_manifest(config, state)
@@ -548,10 +705,17 @@ def sync_battle_gate(config: BattleConfig, state: dict[str, Any] | None = None, 
         "repo_root": str(config.repo_root),
         "review_root": str(config.review_root),
         "battle_root": str(config.battle_root),
+        "config_path": str(config.config_path),
         "queue_root": str(config.queue_root),
         "reports_root": str(config.reports_root),
         "state_path": str(config.state_path),
         "manifest_path": str(config.manifest_path),
+        "runtime": {
+            "enabled_adapters": runtime.enabled_adapters,
+            "model_names": runtime.model_names,
+            "timeout_seconds": runtime.timeout_seconds,
+            "fallback_policy": runtime.fallback_policy,
+        },
         "updated_at": state["updated_at"],
         "results": results,
     }

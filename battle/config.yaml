@@ -1,0 +1,13 @@
+enabled_adapters:
+  - kimi
+  - deepseek
+  - qwen
+model_names:
+  kimi: kimi-k2
+  deepseek: deepseek-chat
+  qwen: qwen-plus
+  mock: mock
+timeout_seconds: 30
+fallback_policy:
+  mode: mock
+  on_error: continue
