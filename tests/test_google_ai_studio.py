@@ -101,8 +101,14 @@ class GoogleAIStudioRuntimeTests(unittest.TestCase):
                 json.dumps(
                     {
                         "status": "completed",
-                        "candidates": [
-                            {"content": {"parts": [{"text": "GEMINI_OK"}]}}
+                        "model": DEFAULT_MODEL_ID,
+                        "steps": [
+                            {
+                                "type": "model_output",
+                                "content": {
+                                    "text": "GEMINI_OK",
+                                },
+                            }
                         ],
                     }
                 )
@@ -143,6 +149,61 @@ class GoogleAIStudioRuntimeTests(unittest.TestCase):
         headers = {key.lower(): value for key, value in request.header_items()}
         self.assertEqual(headers["content-type"], "application/json")
         self.assertEqual(headers["x-goog-api-key"], "live-test-key")
+
+    def test_model_output_in_later_step_is_extracted_and_earlier_text_is_ignored(self) -> None:
+        opener = RecordingOpener(
+            FakeResponse(
+                json.dumps(
+                    {
+                        "status": "completed",
+                        "steps": [
+                            {
+                                "type": "tool_output",
+                                "text": "IGNORE_ME",
+                            },
+                            {
+                                "type": "model_output",
+                                "content": {
+                                    "text": "GEMINI_OK",
+                                },
+                            },
+                        ],
+                    }
+                )
+            )
+        )
+        provider = GoogleAIStudioProvider(
+            GoogleAIStudioConfig(enabled=True),
+            env={"GEMINI_API_KEY": "live-test-key"},
+            opener=opener,
+        )
+
+        result = provider.invoke("Reply with exactly: GEMINI_OK")
+
+        self.assertEqual(result["text"], "GEMINI_OK")
+
+    def test_malformed_steps_do_not_break_parser_when_root_text_exists(self) -> None:
+        opener = RecordingOpener(
+            FakeResponse(
+                json.dumps(
+                    {
+                        "status": "completed",
+                        "model": DEFAULT_MODEL_ID,
+                        "steps": "not-a-list",
+                        "text": "GEMINI_OK",
+                    }
+                )
+            )
+        )
+        provider = GoogleAIStudioProvider(
+            GoogleAIStudioConfig(enabled=True),
+            env={"GEMINI_API_KEY": "live-test-key"},
+            opener=opener,
+        )
+
+        result = provider.invoke("Reply with exactly: GEMINI_OK")
+
+        self.assertEqual(result["text"], "GEMINI_OK")
 
     def test_timeout_is_normalized_without_leaking_secret(self) -> None:
         secret = "super-secret-token"
@@ -201,7 +262,21 @@ class GoogleAIStudioRuntimeTests(unittest.TestCase):
         self.assertTrue(ctx.exception.response_received)
 
     def test_missing_output_text_is_normalized(self) -> None:
-        opener = RecordingOpener(FakeResponse(json.dumps({"status": "completed"})))
+        opener = RecordingOpener(
+            FakeResponse(
+                json.dumps(
+                    {
+                        "status": "completed",
+                        "steps": [
+                            {
+                                "type": "model_output",
+                                "content": {},
+                            }
+                        ],
+                    }
+                )
+            )
+        )
         provider = GoogleAIStudioProvider(
             GoogleAIStudioConfig(enabled=True),
             env={"GEMINI_API_KEY": "live-test-key"},

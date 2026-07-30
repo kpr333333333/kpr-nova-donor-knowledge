@@ -145,6 +145,23 @@ def _coerce_text(value: Any) -> str:
     return ""
 
 
+def _extract_model_output_text(payload: Mapping[str, Any]) -> str:
+    steps = payload.get("steps")
+    if isinstance(steps, list):
+        for step in steps:
+            if not isinstance(step, Mapping):
+                continue
+            if str(step.get("type", "")).strip().lower() != "model_output":
+                continue
+            text = _coerce_text(step.get("content"))
+            if text:
+                return text
+            text = _coerce_text(step.get("text"))
+            if text:
+                return text
+    return ""
+
+
 def _is_timeout_error(exc: BaseException) -> bool:
     if isinstance(exc, TimeoutError):
         return True
@@ -167,7 +184,7 @@ class GoogleAIStudioProvider(ProviderBase):
         opener: Callable[..., Any] | None = None,
     ) -> None:
         self.config = config or GoogleAIStudioConfig()
-        self.env = env or os.environ
+        self.env = env if env is not None else os.environ
         self.opener = opener or urlopen
 
     @classmethod
@@ -266,7 +283,9 @@ class GoogleAIStudioProvider(ProviderBase):
                 response_received=True,
             )
 
-        text = _coerce_text(payload)
+        text = _extract_model_output_text(payload)
+        if not text:
+            text = _coerce_text(payload)
         if not text:
             raise GoogleAIStudioMissingOutputError(
                 "Gemini response missing model output text",
