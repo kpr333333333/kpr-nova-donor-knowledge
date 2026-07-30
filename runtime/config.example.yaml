@@ -1,27 +1,40 @@
 runtime:
   enabled: true
   base_dir: runtime
-  state_dir: runtime/state
   log_dir: runtime/logs
-  cache_dir: runtime/cache
+  stage_work_root: runtime/work
+  stage_timeout_seconds: 300
 
 pipeline:
   stages:
-    - sources
     - collector
-    - incoming
     - extractor
-    - candidates
     - review
     - battle
+  enabled_stages:
+    - collector
+    - extractor
+    - review
   checkpoint_on_stage_end: true
   write_ahead_state: true
 
+stages:
+  collector:
+    enabled: true
+    mode: real
+  extractor:
+    enabled: true
+    mode: real
+  review:
+    enabled: true
+    mode: real
+  battle:
+    enabled: false
+    mode: mock
+
 scheduler:
-  mode: windows_task_scheduler
-  fallback_mode: manual_run
-  runner_mode: dedicated_runner
-  recommended_mode: windows_task_scheduler
+  mode: manual_run
+  future_mode: future_scheduled_run
 
 google_ai_studio:
   enabled: false
@@ -29,17 +42,7 @@ google_ai_studio:
   config_file: runtime/provider.google-ai-studio.yaml
   log_file: runtime/logs/providers/google-ai-studio.log
   cache_namespace: google-ai-studio
-  rate_limit_policy: conservative
-  retry_policy:
-    max_attempts: 3
-    backoff_seconds: [2, 5, 15]
-  isolation:
-    separate_logs: true
-    separate_cache: true
-    separate_state: true
 
 safety:
   prevent_duplicates: true
-  dedupe_by: [source_id, content_hash, stage, candidate_id]
-  require_checkpoint_before_advance: true
   no_memory_writes: true
