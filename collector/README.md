@@ -5,6 +5,7 @@ This folder contains the first automatic collector for the Nova donor knowledge 
 ## Responsibilities
 
 - Read `sources/sources.yaml`
+- Read `sources/filter_policy.yaml`
 - Check GitHub sources without cloning full repositories
 - Detect new commits and changed files
 - Persist the last observed state in `state.json`
@@ -12,18 +13,21 @@ This folder contains the first automatic collector for the Nova donor knowledge 
 
 ## Usage
 
-Run the collector once from the repository root:
+Run the collector package from the repository root:
 
 ```bash
-python collector/collector.py
+python -m collector validate-config
+python -m collector list-sources
+python -m collector dry-run --limit 8
 ```
 
 Optional arguments:
 
 - `--root`: repository root
 - `--sources`: source catalog path
-- `--state`: state file path
-- `--incoming`: output directory for collected artifacts
+- `--policy`: filter policy path
+
+Dry-run mode performs no GitHub writes and reports per-source routing/rejection reasons.
 
 ## State model
 

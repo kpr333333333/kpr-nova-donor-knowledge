@@ -1,0 +1,56 @@
+policy_version: 1
+allow_topics:
+  - context_efficiency
+  - evaluation
+  - web_collection
+  - routing_reliability
+  - agent_ux
+  - failure_lessons
+  - adapter
+  - prompt_compaction
+  - tool_output_reduction
+  - repository_context_selection
+  - coding_agent_architecture
+  - handoff_checkpoint
+  - browser_automation_safety
+  - provider_health
+  - runner_evidence
+  - memory_retrieval
+  - security_and_recovery
+  - evaluation_and_regression
+deny_topics:
+  - marketing_only
+  - community_chatter
+  - ai_news
+  - pricing_only
+  - crypto_promotion
+  - personal_content
+  - nontechnical_social_posts
+protected_exclusions:
+  paths:
+    - node_modules/**
+    - "**/__pycache__/**"
+    - "**/.pytest_cache/**"
+    - "**/.venv/**"
+    - "**/venv/**"
+    - "**/*.pyc"
+    - "**/*.pyo"
+    - "**/*.zip"
+    - "**/*.tar"
+    - "**/*.gz"
+  content_patterns:
+    - "(?i)api[_-]?key"
+    - "(?i)Bearer\\s+[0-9A-Za-z._\\-]{20,}"
+    - "(?i)x-goog-api-key"
+    - "(?i)cookie\\s*="
+    - "(?i)token\\s*="
+duplicate_strategy: normalized_hash
+trust_tier_routes:
+  T0: TAKE
+  T1: TAKE_AS_DONOR
+  T2: TAKE_AS_DONOR
+  T3: SANDBOX
+  T4: WATCH
+retry_policy:
+  max_retries: 2
+  delay_seconds: 1

@@ -8,3 +8,15 @@ versions:
       - sources/sources.yaml
       - metadata/changelog.md
       - metadata/versions.yaml
+  - version: 0.2.0
+    status: collector-registry
+    date: 2026-07-30
+    summary: Added canonical source registry, deterministic filter policy, and collector dry-run CLI.
+    scope:
+      - collector/collector.py
+      - collector/README.md
+      - collector/__main__.py
+      - sources/sources.yaml
+      - sources/filter_policy.yaml
+      - collector/tests/test_collector.py
+      - README.md

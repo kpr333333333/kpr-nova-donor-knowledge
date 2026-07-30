@@ -1,49 +1,554 @@
+registry_version: 1
+generated_at: 2026-07-30T00:00:00Z
 sources:
-  - name: Anthropic Cookbook
-    url: https://github.com/anthropics/anthropic-cookbook
-    category: Agent / LLM
+  - id: ponytail
+    name: Ponytail
+    repository: https://github.com/DietrichGebert/ponytail
+    enabled: true
+    canonical_status: proven
+    collection_status: eligible
+    category: context_efficiency
     priority: 1
-    description: Practical examples and patterns for building with Anthropic models and tool workflows.
-    update_strategy: Monitor upstream releases and notable cookbook additions quarterly.
+    source_type: repository
+    verdict_hint: TAKE_AS_DONOR
+    trust_tier: T0
+    project_id: ponytail
+    expected_donor_value: anti-bloat rules, hooks/contracts, docs, benchmarks, activation lessons
+    collection_reason: Context-efficiency donor for anti-bloat patterns and activation lessons.
+    upstream_ref: repository_metadata
+    topic_tags: [anti_bloat, hooks, docs, benchmarks, activation]
+    collect: [repository_metadata, readme, docs, releases, selected_source, tests, issues]
+    trust_policy:
+      allowed_tiers: [T0, T1, T2, T3, T4]
+    filters:
+      include_topics: [anti_bloat, hooks, docs, benchmarks]
+      exclude_paths: [node_modules/**, "**/__pycache__/**"]
 
-  - name: SWE-agent
-    url: https://github.com/SWE-agent/SWE-agent
-    category: Agent / LLM
+  - id: llmlingua
+    name: Microsoft LLMLingua
+    repository: https://github.com/microsoft/LLMLingua
+    enabled: true
+    canonical_status: proven
+    collection_status: sandbox
+    category: context_efficiency
     priority: 2
-    description: Open-source autonomous coding agent patterns and evaluation workflows.
-    update_strategy: Track release notes and inspect major workflow changes before adoption.
+    source_type: repository
+    verdict_hint: SANDBOX
+    trust_tier: T3
+    project_id: llmlingua
+    expected_donor_value: compression algorithms, benchmarks, fidelity tradeoffs
+    collection_reason: Sandbox/watch donor for prompt compression algorithms and benchmark study.
+    upstream_ref: repository_metadata
+    topic_tags: [compression, benchmarks, fidelity, prompt_compaction]
+    collect: [repository_metadata, readme, docs, releases, selected_source, tests]
+    trust_policy:
+      allowed_tiers: [T0, T1, T2, T3, T4]
+    filters:
+      include_topics: [compression, benchmarks, fidelity]
+      exclude_paths: [node_modules/**, "**/__pycache__/**"]
 
-  - name: Aider
-    url: https://github.com/Aider-AI/aider
-    category: Agent / LLM
+  - id: promptfoo
+    name: Promptfoo
+    repository: https://github.com/promptfoo/promptfoo
+    enabled: true
+    canonical_status: proven
+    collection_status: eligible
+    category: evaluation
     priority: 3
-    description: Terminal-first AI pair programming patterns, prompts, and coding collaboration practices.
-    update_strategy: Review tagged releases and select changes that improve coding workflows.
+    source_type: repository
+    verdict_hint: EVAL_ONLY
+    trust_tier: T2
+    project_id: promptfoo
+    expected_donor_value: A/B matrix and regression reporting patterns
+    collection_reason: Evaluation-only donor for matrix testing and regression reporting.
+    upstream_ref: repository_metadata
+    topic_tags: [evaluation, regression, ab_matrix, metrics]
+    collect: [repository_metadata, readme, docs, releases, tests]
+    trust_policy:
+      allowed_tiers: [T0, T1, T2, T3, T4]
+    filters:
+      include_topics: [evaluation, regression]
+      exclude_paths: [node_modules/**, "**/__pycache__/**"]
 
-  - name: DSPy
-    url: https://github.com/stanfordnlp/dspy
-    category: Agent / LLM
+  - id: deepeval
+    name: DeepEval
+    repository: https://github.com/confident-ai/deepeval
+    enabled: true
+    canonical_status: proven
+    collection_status: eligible
+    category: evaluation
     priority: 4
-    description: Programmatic prompt optimization and compositional LLM pipeline techniques.
-    update_strategy: Review framework updates when prompt orchestration or optimization patterns change.
+    source_type: repository
+    verdict_hint: EVAL_ONLY
+    trust_tier: T2
+    project_id: deepeval
+    expected_donor_value: task-completion and tool-correctness metrics
+    collection_reason: Evaluation-only donor for task completion and step-efficiency metrics.
+    upstream_ref: repository_metadata
+    topic_tags: [evaluation, task_completion, metrics, regression]
+    collect: [repository_metadata, readme, docs, releases, tests]
+    trust_policy:
+      allowed_tiers: [T0, T1, T2, T3, T4]
+    filters:
+      include_topics: [evaluation, metrics]
+      exclude_paths: [node_modules/**, "**/__pycache__/**"]
 
-  - name: OWASP Cheat Sheet Series
-    url: https://github.com/OWASP/CheatSheetSeries
-    category: Security
-    priority: 1
-    description: Practical security guidance for common application, API, and operational risks.
-    update_strategy: Track security-focused updates continuously and review monthly.
+  - id: playwright-python
+    name: Microsoft Playwright Python
+    repository: https://github.com/microsoft/playwright-python
+    enabled: true
+    canonical_status: proven
+    collection_status: eligible
+    category: web_collection
+    priority: 5
+    source_type: repository
+    verdict_hint: TAKE_AS_DONOR
+    trust_tier: T1
+    project_id: playwright-python
+    expected_donor_value: browser execution patterns and safe automation
+    collection_reason: Web-collection donor for browser execution and automation safety patterns.
+    upstream_ref: repository_metadata
+    topic_tags: [browser_automation, web_collection, safety, execution]
+    collect: [repository_metadata, readme, docs, releases, selected_source, tests]
+    trust_policy:
+      allowed_tiers: [T0, T1, T2, T3, T4]
+    filters:
+      include_topics: [browser_automation, web_collection]
+      exclude_paths: [node_modules/**, "**/__pycache__/**"]
 
-  - name: Microsoft API Guidelines
-    url: https://github.com/microsoft/api-guidelines
-    category: Architecture
-    priority: 1
-    description: API design guidelines covering consistency, resource modeling, versioning, and lifecycle practices.
-    update_strategy: Review when API design or versioning decisions are being made.
+  - id: crawlee-python
+    name: Crawlee Python
+    repository: https://github.com/apify/crawlee-python
+    enabled: true
+    canonical_status: proven
+    collection_status: eligible
+    category: web_collection
+    priority: 6
+    source_type: repository
+    verdict_hint: TAKE_AS_DONOR
+    trust_tier: T1
+    project_id: crawlee-python
+    expected_donor_value: HTTP-first crawling and browser escalation patterns
+    collection_reason: Web-collection donor for HTTP-first escalation architecture and crawling workflows.
+    upstream_ref: repository_metadata
+    topic_tags: [web_collection, crawl, http_first, browser_escalation]
+    collect: [repository_metadata, readme, docs, releases, selected_source, tests]
+    trust_policy:
+      allowed_tiers: [T0, T1, T2, T3, T4]
+    filters:
+      include_topics: [crawl, http_first, browser_escalation]
+      exclude_paths: [node_modules/**, "**/__pycache__/**"]
 
-  - name: Cosmic Python
-    url: https://github.com/cosmicpython/book
-    category: Architecture
-    priority: 2
-    description: Domain-driven Python architecture patterns, dependency management, and maintainable application structure.
-    update_strategy: Revisit during architecture reviews or when layering boundaries need clarification.
+  - id: omniroute
+    name: OmniRoute
+    repository: https://github.com/diegosouzapw/OmniRoute
+    enabled: true
+    canonical_status: proven
+    collection_status: sandbox
+    category: routing_reliability
+    priority: 7
+    source_type: repository
+    verdict_hint: SANDBOX
+    trust_tier: T2
+    project_id: omniroute
+    expected_donor_value: provider catalog and circuit-breaker patterns
+    collection_reason: Routing donor for provider catalog and health-monitoring lessons only.
+    upstream_ref: repository_metadata
+    topic_tags: [provider_catalog, circuit_breaker, health_monitoring, routing]
+    collect: [repository_metadata, readme, docs, releases, tests, issues]
+    trust_policy:
+      allowed_tiers: [T0, T1, T2, T3, T4]
+    filters:
+      include_topics: [provider_catalog, circuit_breaker, health_monitoring]
+      exclude_paths: [node_modules/**, "**/__pycache__/**"]
+
+  - id: hermes-studio
+    name: Hermes Studio
+    repository: https://github.com/EKKOLearnAI/hermes-studio
+    enabled: true
+    canonical_status: proven
+    collection_status: eligible
+    category: agent_ux
+    priority: 8
+    source_type: repository
+    verdict_hint: TAKE_AS_DONOR
+    trust_tier: T1
+    project_id: hermes-studio
+    expected_donor_value: session UX, skills UI, memory UI, and agent workspace patterns
+    collection_reason: Operational UX donor for sessions, skills, memory, and coding-agent interface patterns.
+    upstream_ref: repository_metadata
+    topic_tags: [sessions, skills, memory, ux, coding_agent]
+    collect: [repository_metadata, readme, docs, releases, selected_source, tests]
+    trust_policy:
+      allowed_tiers: [T0, T1, T2, T3, T4]
+    filters:
+      include_topics: [sessions, skills, memory, ux]
+      exclude_paths: [node_modules/**, "**/__pycache__/**"]
+
+  - id: aider
+    name: Aider
+    repository: https://github.com/Aider-AI/aider
+    enabled: true
+    canonical_status: proven
+    collection_status: eligible
+    category: context_efficiency
+    priority: 9
+    source_type: repository
+    verdict_hint: TAKE_AS_DONOR
+    trust_tier: T1
+    project_id: aider
+    expected_donor_value: repo-map and token-budget patterns
+    collection_reason: Coding-context donor for repository map and context-selection patterns.
+    upstream_ref: repository_metadata
+    topic_tags: [repo_map, token_budget, context_selection, coding_agent]
+    collect: [repository_metadata, readme, docs, releases, selected_source, tests]
+    trust_policy:
+      allowed_tiers: [T0, T1, T2, T3, T4]
+    filters:
+      include_topics: [repo_map, context_selection, token_budget]
+      exclude_paths: [node_modules/**, "**/__pycache__/**"]
+
+  - id: hermes-agent
+    name: Hermes Agent Compaction
+    repository: null
+    enabled: true
+    canonical_status: unresolved
+    collection_status: blocked
+    category: context_efficiency
+    priority: 10
+    source_type: study
+    verdict_hint: TAKE_AS_DONOR
+    trust_tier: T1
+    project_id: hermes-agent
+    expected_donor_value: handoff and checkpoint compaction schema
+    collection_reason: Donor study for handoff, checkpoint, and long-session compaction patterns.
+    upstream_ref: chat_reference_only
+    topic_tags: [handoff, checkpoint, compaction, session_management]
+    collect: [docs, issues]
+    trust_policy:
+      allowed_tiers: [T0, T1, T2, T3, T4]
+    filters:
+      include_topics: [handoff, checkpoint, compaction]
+      exclude_paths: [node_modules/**, "**/__pycache__/**"]
+
+  - id: compaction-provider
+    name: Microsoft CompactionProvider
+    repository: null
+    enabled: true
+    canonical_status: unresolved
+    collection_status: blocked
+    category: context_efficiency
+    priority: 11
+    source_type: study
+    verdict_hint: TAKE_AS_DONOR
+    trust_tier: T1
+    project_id: compaction-provider
+    expected_donor_value: stage ordering and compaction composition patterns
+    collection_reason: Donor study for compaction-stage ordering and composition.
+    upstream_ref: chat_reference_only
+    topic_tags: [compaction, stage_ordering, composition]
+    collect: [docs, issues]
+    trust_policy:
+      allowed_tiers: [T0, T1, T2, T3, T4]
+    filters:
+      include_topics: [compaction, stage_ordering]
+      exclude_paths: [node_modules/**, "**/__pycache__/**"]
+
+  - id: headroom
+    name: Headroom
+    repository: null
+    enabled: true
+    canonical_status: unresolved
+    collection_status: blocked
+    category: context_efficiency
+    priority: 12
+    source_type: study
+    verdict_hint: TAKE_AS_DONOR
+    trust_tier: T2
+    project_id: headroom
+    expected_donor_value: tool-output, log, and diff compression patterns
+    collection_reason: Donor study for output/log/diff compression and sandbox audit lessons.
+    upstream_ref: chat_reference_only
+    topic_tags: [compression, logs, diffs, sandbox]
+    collect: [docs, issues]
+    trust_policy:
+      allowed_tiers: [T0, T1, T2, T3, T4]
+    filters:
+      include_topics: [compression, logs, diffs]
+      exclude_paths: [node_modules/**, "**/__pycache__/**"]
+
+  - id: longllmlingua
+    name: LongLLMLingua
+    repository: https://github.com/microsoft/LongLLMLingua
+    enabled: true
+    canonical_status: proven
+    collection_status: sandbox
+    category: context_efficiency
+    priority: 13
+    source_type: repository
+    verdict_hint: SANDBOX
+    trust_tier: T3
+    project_id: longllmlingua
+    expected_donor_value: long-context compression algorithms and benchmarks
+    collection_reason: Sandbox donor for long-context compression benchmarks and fidelity study.
+    upstream_ref: repository_metadata
+    topic_tags: [compression, long_context, benchmarks, fidelity]
+    collect: [repository_metadata, readme, docs, releases, tests]
+    trust_policy:
+      allowed_tiers: [T0, T1, T2, T3, T4]
+    filters:
+      include_topics: [compression, long_context, benchmarks]
+      exclude_paths: [node_modules/**, "**/__pycache__/**"]
+
+  - id: llmlingua-2
+    name: LLMLingua-2
+    repository: null
+    enabled: true
+    canonical_status: unresolved
+    collection_status: blocked
+    category: context_efficiency
+    priority: 14
+    source_type: study
+    verdict_hint: SANDBOX
+    trust_tier: T3
+    project_id: llmlingua-2
+    expected_donor_value: follow-on compression benchmark study
+    collection_reason: Follow-on compression study retained as sandbox/watch only.
+    upstream_ref: chat_reference_only
+    topic_tags: [compression, benchmarks, fidelity]
+    collect: [docs, issues]
+    trust_policy:
+      allowed_tiers: [T0, T1, T2, T3, T4]
+    filters:
+      include_topics: [compression, benchmarks]
+      exclude_paths: [node_modules/**, "**/__pycache__/**"]
+
+  - id: selective-context
+    name: Selective Context
+    repository: null
+    enabled: true
+    canonical_status: unresolved
+    collection_status: blocked
+    category: evaluation
+    priority: 15
+    source_type: benchmark
+    verdict_hint: EVAL_ONLY
+    trust_tier: T3
+    project_id: selective-context
+    expected_donor_value: comparative benchmark only
+    collection_reason: Comparative benchmark source only; not a runtime donor.
+    upstream_ref: chat_reference_only
+    topic_tags: [benchmark, comparison, context_selection]
+    collect: [docs, issues]
+    trust_policy:
+      allowed_tiers: [T0, T1, T2, T3, T4]
+    filters:
+      include_topics: [benchmark, comparison]
+      exclude_paths: [node_modules/**, "**/__pycache__/**"]
+
+  - id: pctoolkit
+    name: PCToolkit
+    repository: null
+    enabled: true
+    canonical_status: unresolved
+    collection_status: blocked
+    category: evaluation
+    priority: 16
+    source_type: benchmark
+    verdict_hint: EVAL_ONLY
+    trust_tier: T3
+    project_id: pctoolkit
+    expected_donor_value: benchmark-only context selection comparison
+    collection_reason: Comparative benchmark source only; evaluation use only.
+    upstream_ref: chat_reference_only
+    topic_tags: [benchmark, comparison, context_selection]
+    collect: [docs, issues]
+    trust_policy:
+      allowed_tiers: [T0, T1, T2, T3, T4]
+    filters:
+      include_topics: [benchmark, comparison]
+      exclude_paths: [node_modules/**, "**/__pycache__/**"]
+
+  - id: openhands-compaction
+    name: OpenHands Compaction
+    repository: null
+    enabled: true
+    canonical_status: unresolved
+    collection_status: blocked
+    category: failure_lessons
+    priority: 17
+    source_type: study
+    verdict_hint: FAILURE_LESSON
+    trust_tier: T4
+    project_id: openhands-compaction
+    expected_donor_value: failure lessons and recovery patterns
+    collection_reason: Negative evidence donor for compaction failure lessons and kill reasons.
+    upstream_ref: chat_reference_only
+    topic_tags: [failure_lessons, recovery, compaction]
+    collect: [issues, discussions]
+    trust_policy:
+      allowed_tiers: [T0, T1, T2, T3, T4]
+    filters:
+      include_topics: [failure_lessons, recovery]
+      exclude_paths: [node_modules/**, "**/__pycache__/**"]
+
+  - id: letta-compaction
+    name: Letta Compaction
+    repository: null
+    enabled: true
+    canonical_status: unresolved
+    collection_status: blocked
+    category: failure_lessons
+    priority: 18
+    source_type: study
+    verdict_hint: FAILURE_LESSON
+    trust_tier: T4
+    project_id: letta-compaction
+    expected_donor_value: failure lessons and recovery patterns
+    collection_reason: Negative evidence donor for compaction failure and recovery patterns.
+    upstream_ref: chat_reference_only
+    topic_tags: [failure_lessons, recovery, compaction]
+    collect: [issues, discussions]
+    trust_policy:
+      allowed_tiers: [T0, T1, T2, T3, T4]
+    filters:
+      include_topics: [failure_lessons, recovery]
+      exclude_paths: [node_modules/**, "**/__pycache__/**"]
+
+  - id: cline-compaction
+    name: Cline Compaction
+    repository: null
+    enabled: true
+    canonical_status: unresolved
+    collection_status: blocked
+    category: failure_lessons
+    priority: 19
+    source_type: study
+    verdict_hint: FAILURE_LESSON
+    trust_tier: T4
+    project_id: cline-compaction
+    expected_donor_value: failure lessons and recovery patterns
+    collection_reason: Negative evidence donor for compaction failure and recovery patterns.
+    upstream_ref: chat_reference_only
+    topic_tags: [failure_lessons, recovery, compaction]
+    collect: [issues, discussions]
+    trust_policy:
+      allowed_tiers: [T0, T1, T2, T3, T4]
+    filters:
+      include_topics: [failure_lessons, recovery]
+      exclude_paths: [node_modules/**, "**/__pycache__/**"]
+
+  - id: scrapling
+    name: Scrapling
+    repository: null
+    enabled: true
+    canonical_status: unresolved
+    collection_status: blocked
+    category: web_collection
+    priority: 20
+    source_type: study
+    verdict_hint: TAKE_AS_DONOR
+    trust_tier: T1
+    project_id: scrapling
+    expected_donor_value: lightweight HTTP-first extraction patterns
+    collection_reason: Web-collection donor for lightweight extraction patterns.
+    upstream_ref: chat_reference_only
+    topic_tags: [web_collection, http_first, extraction]
+    collect: [docs, issues]
+    trust_policy:
+      allowed_tiers: [T0, T1, T2, T3, T4]
+    filters:
+      include_topics: [web_collection, extraction]
+      exclude_paths: [node_modules/**, "**/__pycache__/**"]
+
+  - id: crawl4ai
+    name: Crawl4AI
+    repository: null
+    enabled: true
+    canonical_status: unresolved
+    collection_status: blocked
+    category: web_collection
+    priority: 21
+    source_type: study
+    verdict_hint: TAKE_AS_DONOR
+    trust_tier: T1
+    project_id: crawl4ai
+    expected_donor_value: browser and crawl orchestration lessons
+    collection_reason: Donor-only web collection source for crawl orchestration lessons.
+    upstream_ref: chat_reference_only
+    topic_tags: [web_collection, crawl, browser_automation]
+    collect: [docs, issues]
+    trust_policy:
+      allowed_tiers: [T0, T1, T2, T3, T4]
+    filters:
+      include_topics: [web_collection, crawl]
+      exclude_paths: [node_modules/**, "**/__pycache__/**"]
+
+  - id: stagehand
+    name: Stagehand
+    repository: null
+    enabled: true
+    canonical_status: unresolved
+    collection_status: blocked
+    category: web_collection
+    priority: 22
+    source_type: adapter
+    verdict_hint: SANDBOX
+    trust_tier: T2
+    project_id: stagehand
+    expected_donor_value: adapter patterns for browser automation
+    collection_reason: Adapter/sandbox source for browser automation integration patterns.
+    upstream_ref: chat_reference_only
+    topic_tags: [browser_automation, adapter, sandbox]
+    collect: [docs, issues]
+    trust_policy:
+      allowed_tiers: [T0, T1, T2, T3, T4]
+    filters:
+      include_topics: [browser_automation, adapter]
+      exclude_paths: [node_modules/**, "**/__pycache__/**"]
+
+  - id: browser-use
+    name: Browser Use
+    repository: null
+    enabled: true
+    canonical_status: unresolved
+    collection_status: blocked
+    category: web_collection
+    priority: 23
+    source_type: adapter
+    verdict_hint: SANDBOX
+    trust_tier: T2
+    project_id: browser-use
+    expected_donor_value: adapter patterns for browser automation
+    collection_reason: Adapter/sandbox source for browser automation integration patterns.
+    upstream_ref: chat_reference_only
+    topic_tags: [browser_automation, adapter, sandbox]
+    collect: [docs, issues]
+    trust_policy:
+      allowed_tiers: [T0, T1, T2, T3, T4]
+    filters:
+      include_topics: [browser_automation, adapter]
+      exclude_paths: [node_modules/**, "**/__pycache__/**"]
+
+  - id: autogpt
+    name: AutoGPT
+    repository: null
+    enabled: true
+    canonical_status: unresolved
+    collection_status: blocked
+    category: failure_lessons
+    priority: 24
+    source_type: study
+    verdict_hint: REJECT
+    trust_tier: T4
+    project_id: autogpt
+    expected_donor_value: failure and overreach lessons only
+    collection_reason: Reject as core; failure and overreach evidence only.
+    upstream_ref: chat_reference_only
+    topic_tags: [failure_lessons, overreach, agent_safety]
+    collect: [issues, discussions]
+    trust_policy:
+      allowed_tiers: [T0, T1, T2, T3, T4]
+    filters:
+      include_topics: [failure_lessons, overreach]
+      exclude_paths: [node_modules/**, "**/__pycache__/**"]

@@ -40,6 +40,7 @@ Nova Usage
 ## Current repository structure
 
 - `sources/sources.yaml`
+- `sources/filter_policy.yaml`
 - `metadata/changelog.md`
 - `metadata/versions.yaml`
 
