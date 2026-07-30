@@ -18,6 +18,7 @@ from battle.transport.base import (  # noqa: E402
     BattleTransportRequest,
     Chat2APITransportConfig,
     OpenAICompatibleClient,
+    TransportError,
     TransportTimeoutError,
     TransportUnavailableError,
     normalize_response,
@@ -34,6 +35,23 @@ class FakeResponse:
 
     def read(self) -> bytes:
         return json.dumps(self.body, ensure_ascii=False).encode("utf-8")
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, exc_type, exc, tb):
+        return False
+
+
+class RawResponse:
+    def __init__(self, *, body: bytes, status: int = 200, headers: dict[str, str] | None = None) -> None:
+        self.body = body
+        self.status = status
+        self.code = status
+        self.headers = headers or {"Content-Type": "text/plain"}
+
+    def read(self) -> bytes:
+        return self.body
 
     def __enter__(self):
         return self
@@ -164,6 +182,23 @@ class Chat2APITransportTests(unittest.TestCase):
         client = self._build_client(opener)
         with self.assertRaises(TransportUnavailableError):
             client.list_models()
+
+    def test_non_json_body_raises_transport_error_without_jsondecodeerror(self) -> None:
+        opener = FakeOpener(
+            responses={
+                ("GET", "http://chat2api.local/v1/models"): RawResponse(
+                    body=b"<html><body>Service Unavailable</body></html>",
+                    status=200,
+                    headers={"Content-Type": "text/html"},
+                )
+            }
+        )
+        client = self._build_client(opener)
+        with self.assertRaises(TransportError) as ctx:
+            client.list_models()
+        self.assertNotIsInstance(ctx.exception, json.JSONDecodeError)
+        self.assertIn("valid JSON", str(ctx.exception))
+        self.assertNotIn("Service Unavailable", str(ctx.exception))
 
     def test_normalize_response_keeps_sanitized_summary(self) -> None:
         payload = {

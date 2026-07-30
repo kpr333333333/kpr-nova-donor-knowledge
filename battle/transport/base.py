@@ -169,7 +169,10 @@ class OpenAICompatibleClient:
         if not raw:
             payload_data: dict[str, Any] = {}
         else:
-            parsed = json.loads(raw)
+            try:
+                parsed = json.loads(raw)
+            except json.JSONDecodeError as exc:
+                raise TransportError("Chat2API response must be valid JSON") from exc
             if not isinstance(parsed, dict):
                 raise TransportError("Chat2API response must be a JSON object")
             payload_data = parsed
