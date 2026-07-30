@@ -37,7 +37,10 @@ scheduler:
   future_mode: future_scheduled_run
 
 google_ai_studio:
-  enabled: false
+  enabled: true
+  model: gemini-3.6-flash
+  endpoint: https://generativelanguage.googleapis.com/v1beta/interactions
+  timeout_seconds: 60
   provider_name: google-ai-studio
   config_file: runtime/provider.google-ai-studio.yaml
   log_file: runtime/logs/providers/google-ai-studio.log

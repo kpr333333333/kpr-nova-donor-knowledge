@@ -28,6 +28,10 @@ class RuntimeConfig:
     log_dir: Path
     provider_dir: Path
     provider_name: str = "google-ai-studio"
+    provider_enabled: bool = False
+    provider_model: str = "gemini-3.6-flash"
+    provider_endpoint: str = "https://generativelanguage.googleapis.com/v1beta/interactions"
+    provider_timeout_seconds: int = 60
     provider_config_path: Path | None = None
     provider_log_path: Path | None = None
     provider_cache_namespace: str = "google-ai-studio"
@@ -79,6 +83,10 @@ def build_default_runtime_config(repo_root: Path) -> RuntimeConfig:
         state_path=runtime_dir / "state.json",
         log_dir=log_dir,
         provider_dir=provider_dir,
+        provider_enabled=False,
+        provider_model="gemini-3.6-flash",
+        provider_endpoint="https://generativelanguage.googleapis.com/v1beta/interactions",
+        provider_timeout_seconds=60,
         provider_config_path=runtime_dir / "provider.google-ai-studio.yaml",
         provider_log_path=log_dir / "providers" / "google-ai-studio.log",
         enabled_stages=enabled_stages,
@@ -171,6 +179,15 @@ def load_runtime_config(data: Mapping[str, Any], repo_root: Path) -> RuntimeConf
 
     provider_log_path = _resolve_repo_path(repo_root, provider.get("log_file", base.provider_log_path), base.provider_log_path or (log_dir / "providers" / "google-ai-studio.log")) if isinstance(provider, Mapping) else base.provider_log_path
 
+    provider_enabled = bool(provider.get("enabled", base.provider_enabled)) if isinstance(provider, Mapping) else base.provider_enabled
+    provider_model = str(provider.get("model", base.provider_model)) if isinstance(provider, Mapping) else base.provider_model
+    provider_endpoint = str(provider.get("endpoint", base.provider_endpoint)) if isinstance(provider, Mapping) else base.provider_endpoint
+    provider_timeout_value = provider.get("timeout_seconds", base.provider_timeout_seconds) if isinstance(provider, Mapping) else base.provider_timeout_seconds
+    try:
+        provider_timeout_seconds = int(provider_timeout_value)
+    except (TypeError, ValueError):
+        provider_timeout_seconds = base.provider_timeout_seconds
+
     stage_work_root = _resolve_repo_path(repo_root, runtime.get("stage_work_root", base.stage_work_root or (runtime_dir / "work")), base.stage_work_root or (runtime_dir / "work")) if isinstance(runtime, Mapping) else (base.stage_work_root or (runtime_dir / "work"))
     stage_policy = data.get("stages", {}) if isinstance(data, Mapping) else {}
     stage_modes = _parse_stage_modes(stage_policy, base.stage_modes)
@@ -198,6 +215,10 @@ def load_runtime_config(data: Mapping[str, Any], repo_root: Path) -> RuntimeConf
         log_dir=log_dir.resolve(),
         provider_dir=(runtime_dir / "providers").resolve(),
         provider_name=str(provider.get("provider_name", base.provider_name)) if isinstance(provider, Mapping) else base.provider_name,
+        provider_enabled=provider_enabled,
+        provider_model=provider_model,
+        provider_endpoint=provider_endpoint,
+        provider_timeout_seconds=provider_timeout_seconds,
         provider_config_path=provider_config_path.resolve() if provider_config_path is not None else None,
         provider_log_path=provider_log_path.resolve() if provider_log_path is not None else None,
         provider_cache_namespace=str(provider.get("cache_namespace", base.provider_cache_namespace)) if isinstance(provider, Mapping) else base.provider_cache_namespace,
