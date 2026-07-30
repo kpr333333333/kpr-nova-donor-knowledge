@@ -20,3 +20,13 @@ versions:
       - sources/filter_policy.yaml
       - collector/tests/test_collector.py
       - README.md
+  - version: 0.3.0
+    status: registry-reduction
+    date: 2026-07-30
+    summary: Reduced the donor registry to a minimal enabled set, added explicit source roles and uniqueness metadata, and recorded the audit reduction report.
+    scope:
+      - collector/collector.py
+      - collector/tests/test_collector.py
+      - sources/sources.yaml
+      - metadata/versions.yaml
+      - reports/donor_source_audit_v2.md

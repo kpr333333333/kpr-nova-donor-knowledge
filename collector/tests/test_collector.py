@@ -88,6 +88,9 @@ class CollectorTests(unittest.TestCase):
             "description": "Test source",
             "update_strategy": "Review quarterly.",
             "enabled": True,
+            "role": "test_reference",
+            "unique_value": "test value",
+            "overlap_policy": "primary",
             "canonical_status": "proven",
             "collection_status": "eligible",
             "source_type": "repository",
@@ -130,12 +133,35 @@ class CollectorTests(unittest.TestCase):
 
     def test_registry_loads_successfully(self) -> None:
         sources = self.mod.load_source_registry(repo_sources_path())
-        self.assertGreaterEqual(len(sources), 8)
+        self.assertGreaterEqual(len(sources), 12)
         self.assertEqual(
             [source.source_id for source in sources[:8]],
             [
                 "ponytail",
+                "prompt-engineering-guide",
                 "llmlingua",
+                "aider",
+                "openhands",
+                "agent-framework",
+                "promptfoo",
+                "deepeval",
+            ],
+        )
+        self.assertEqual(sources[0].repo, "DietrichGebert/ponytail")
+        self.assertEqual(sources[7].repo, "confident-ai/deepeval")
+
+    def test_enabled_registry_is_minimal_and_role_explicit(self) -> None:
+        sources = self.mod.load_source_registry(repo_sources_path())
+        enabled_sources = [source for source in sources if source.enabled]
+        self.assertEqual(
+            [source.source_id for source in enabled_sources],
+            [
+                "ponytail",
+                "prompt-engineering-guide",
+                "llmlingua",
+                "aider",
+                "openhands",
+                "agent-framework",
                 "promptfoo",
                 "deepeval",
                 "playwright-python",
@@ -144,8 +170,68 @@ class CollectorTests(unittest.TestCase):
                 "hermes-studio",
             ],
         )
-        self.assertEqual(sources[0].repo, "DietrichGebert/ponytail")
-        self.assertEqual(sources[7].repo, "EKKOLearnAI/hermes-studio")
+        for source in enabled_sources:
+            self.assertTrue(source.role)
+            self.assertNotEqual(source.role, "KEEP_REFERENCE")
+            self.assertTrue(source.unique_value)
+
+    def test_duplicate_canonical_urls_fail_validation(self) -> None:
+        temp_root, sources_path = self._temp_registry(
+            [
+                {
+                    "id": "dup-a",
+                    "name": "Dup A",
+                    "repository": "https://github.com/example/shared",
+                    "enabled": True,
+                    "role": "test_reference",
+                    "unique_value": "first",
+                    "overlap_policy": "primary",
+                    "canonical_status": "proven",
+                    "collection_status": "eligible",
+                    "category": "context_efficiency",
+                    "priority": 1,
+                    "source_type": "repository",
+                    "verdict_hint": "TAKE_AS_DONOR",
+                    "trust_tier": "T1",
+                    "project_id": "dup-a",
+                    "expected_donor_value": "value",
+                    "collection_reason": "reason",
+                    "upstream_ref": "repository_metadata",
+                    "topic_tags": ["context_efficiency"],
+                    "collect": ["readme"],
+                    "trust_policy": {"allowed_tiers": ["T0", "T1"]},
+                },
+                {
+                    "id": "dup-b",
+                    "name": "Dup B",
+                    "repository": "https://github.com/example/shared",
+                    "enabled": True,
+                    "role": "test_reference",
+                    "unique_value": "second",
+                    "overlap_policy": "primary",
+                    "canonical_status": "proven",
+                    "collection_status": "eligible",
+                    "category": "context_efficiency",
+                    "priority": 2,
+                    "source_type": "repository",
+                    "verdict_hint": "TAKE_AS_DONOR",
+                    "trust_tier": "T1",
+                    "project_id": "dup-b",
+                    "expected_donor_value": "value",
+                    "collection_reason": "reason",
+                    "upstream_ref": "repository_metadata",
+                    "topic_tags": ["context_efficiency"],
+                    "collect": ["readme"],
+                    "trust_policy": {"allowed_tiers": ["T0", "T1"]},
+                },
+            ]
+        )
+        policy = self.mod.load_filter_policy(repo_policy_path())
+        sources = self.mod.load_source_registry(sources_path)
+        validation = self.mod.validate_registry(sources, policy)
+        self.assertFalse(validation.ok)
+        self.assertIn("dup-a", validation.invalid_sources)
+        self.assertIn("dup-b", validation.invalid_sources)
 
     def test_duplicate_source_ids_fail(self) -> None:
         temp_root, sources_path = self._temp_registry(
@@ -407,6 +493,9 @@ class CollectorTests(unittest.TestCase):
                     "verdict_hint": "TAKE_AS_DONOR",
                     "trust_tier": "T1",
                     "project_id": "cli-one",
+                    "role": "test_reference",
+                    "unique_value": "value one",
+                    "overlap_policy": "primary",
                     "expected_donor_value": "value",
                     "collection_reason": "reason",
                     "upstream_ref": "repository_metadata",
@@ -417,9 +506,9 @@ class CollectorTests(unittest.TestCase):
                 {
                     "id": "cli-two",
                     "name": "CLI Two",
-                    "repository": None,
+                    "repository": "https://github.com/example/cli-two",
                     "enabled": True,
-                    "canonical_status": "unresolved",
+                    "canonical_status": "proven",
                     "collection_status": "blocked",
                     "category": "context_efficiency",
                     "priority": 2,
@@ -427,6 +516,9 @@ class CollectorTests(unittest.TestCase):
                     "verdict_hint": "WATCH",
                     "trust_tier": "T3",
                     "project_id": "cli-two",
+                    "role": "test_reference",
+                    "unique_value": "value two",
+                    "overlap_policy": "reference_only",
                     "expected_donor_value": "value",
                     "collection_reason": "reason",
                     "upstream_ref": "chat_reference_only",
@@ -477,6 +569,9 @@ class CollectorTests(unittest.TestCase):
                     "verdict_hint": "TAKE_AS_DONOR",
                     "trust_tier": "T1",
                     "project_id": "kpr-nova-donor-knowledge",
+                    "role": "test_reference",
+                    "unique_value": "self ingest guard",
+                    "overlap_policy": "primary",
                     "expected_donor_value": "value",
                     "collection_reason": "reason",
                     "upstream_ref": "repository_metadata",

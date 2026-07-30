@@ -13,6 +13,9 @@ sources:
     verdict_hint: TAKE_AS_DONOR
     trust_tier: T0
     project_id: ponytail
+    role: context_efficiency_reference
+    unique_value: anti-bloat rules, hooks/contracts, docs, benchmarks, activation lessons
+    overlap_policy: primary
     expected_donor_value: anti-bloat rules, hooks/contracts, docs, benchmarks, activation lessons
     collection_reason: Context-efficiency donor for anti-bloat patterns and activation lessons.
     upstream_ref: repository_metadata
@@ -22,6 +25,32 @@ sources:
       allowed_tiers: [T0, T1, T2, T3, T4]
     filters:
       include_topics: [anti_bloat, hooks, docs, benchmarks]
+      exclude_paths: [node_modules/**, "**/__pycache__/**"]
+
+  - id: prompt-engineering-guide
+    name: Prompt Engineering Guide
+    repository: https://github.com/dair-ai/Prompt-Engineering-Guide
+    enabled: true
+    canonical_status: proven
+    collection_status: eligible
+    category: context_efficiency
+    priority: 2
+    source_type: repository
+    verdict_hint: TAKE_AS_DONOR
+    trust_tier: T1
+    project_id: prompt-engineering-guide
+    role: prompt_and_context_playbooks
+    unique_value: prompt engineering, context engineering, RAG, and agent prompting guidance
+    overlap_policy: primary
+    expected_donor_value: prompt engineering, context engineering, RAG, and agent prompting guidance
+    collection_reason: Broad prompt- and context-engineering donor for prompt design, structured context, and agent prompting patterns.
+    upstream_ref: repository_metadata
+    topic_tags: [prompt_engineering, context_engineering, rag, agents]
+    collect: [repository_metadata, readme, docs, releases, selected_source, tests]
+    trust_policy:
+      allowed_tiers: [T0, T1, T2, T3, T4]
+    filters:
+      include_topics: [prompt_engineering, context_engineering, rag, agents]
       exclude_paths: [node_modules/**, "**/__pycache__/**"]
 
   - id: llmlingua
@@ -36,6 +65,9 @@ sources:
     verdict_hint: SANDBOX
     trust_tier: T3
     project_id: llmlingua
+    role: prompt_compression
+    unique_value: prompt and KV-cache compression benchmarks with fidelity tradeoffs
+    overlap_policy: complementary
     expected_donor_value: compression algorithms, benchmarks, fidelity tradeoffs
     collection_reason: Sandbox/watch donor for prompt compression algorithms and benchmark study.
     upstream_ref: repository_metadata
@@ -45,6 +77,84 @@ sources:
       allowed_tiers: [T0, T1, T2, T3, T4]
     filters:
       include_topics: [compression, benchmarks, fidelity]
+      exclude_paths: [node_modules/**, "**/__pycache__/**"]
+
+  - id: aider
+    name: Aider
+    repository: https://github.com/Aider-AI/aider
+    enabled: true
+    canonical_status: proven
+    collection_status: eligible
+    category: context_efficiency
+    priority: 9
+    source_type: repository
+    verdict_hint: TAKE_AS_DONOR
+    trust_tier: T1
+    project_id: aider
+    role: repo_map_edit_loop
+    unique_value: git-aware code editing and repository map discipline
+    overlap_policy: primary
+    expected_donor_value: repo-map and token-budget patterns
+    collection_reason: Coding-context donor for repository map and context-selection patterns.
+    upstream_ref: repository_metadata
+    topic_tags: [repo_map, token_budget, context_selection, coding_agent]
+    collect: [repository_metadata, readme, docs, releases, selected_source, tests]
+    trust_policy:
+      allowed_tiers: [T0, T1, T2, T3, T4]
+    filters:
+      include_topics: [repo_map, context_selection, token_budget]
+      exclude_paths: [node_modules/**, "**/__pycache__/**"]
+
+  - id: openhands
+    name: OpenHands
+    repository: https://github.com/OpenHands/OpenHands
+    enabled: true
+    canonical_status: proven
+    collection_status: sandbox
+    category: coding_agent_architecture
+    priority: 10
+    source_type: repository
+    verdict_hint: SANDBOX
+    trust_tier: T2
+    project_id: openhands
+    role: autonomous_coding_platform
+    unique_value: community multi-agent coding platform and agent CLI/cloud workflow patterns
+    overlap_policy: primary
+    expected_donor_value: autonomous coding workflow, CLI, cloud, and agent platform patterns
+    collection_reason: Sandbox donor for autonomous coding platform and multi-agent workflow patterns.
+    upstream_ref: repository_metadata
+    topic_tags: [agent_cli, autonomous_coding, cloud, workflows]
+    collect: [repository_metadata, readme, docs, releases, selected_source, tests]
+    trust_policy:
+      allowed_tiers: [T0, T1, T2, T3, T4]
+    filters:
+      include_topics: [agent_cli, autonomous_coding, workflows]
+      exclude_paths: [node_modules/**, "**/__pycache__/**"]
+
+  - id: agent-framework
+    name: Microsoft Agent Framework
+    repository: https://github.com/microsoft/agent-framework
+    enabled: true
+    canonical_status: proven
+    collection_status: eligible
+    category: coding_agent_architecture
+    priority: 11
+    source_type: repository
+    verdict_hint: TAKE_AS_DONOR
+    trust_tier: T1
+    project_id: agent-framework
+    role: agent_orchestration
+    unique_value: production-grade multi-agent orchestration across Python and .NET
+    overlap_policy: primary
+    expected_donor_value: production-grade agent orchestration patterns
+    collection_reason: Core agent-orchestration donor for handoffs, workflows, and platform-scale execution patterns.
+    upstream_ref: repository_metadata
+    topic_tags: [agents, orchestration, workflows, python, dotnet]
+    collect: [repository_metadata, readme, docs, releases, selected_source, tests]
+    trust_policy:
+      allowed_tiers: [T0, T1, T2, T3, T4]
+    filters:
+      include_topics: [agents, orchestration, workflows]
       exclude_paths: [node_modules/**, "**/__pycache__/**"]
 
   - id: promptfoo
@@ -59,6 +169,9 @@ sources:
     verdict_hint: EVAL_ONLY
     trust_tier: T2
     project_id: promptfoo
+    role: prompt_regression
+    unique_value: LLM evals, red-teaming, and regression reporting harness
+    overlap_policy: primary
     expected_donor_value: A/B matrix and regression reporting patterns
     collection_reason: Evaluation-only donor for matrix testing and regression reporting.
     upstream_ref: repository_metadata
@@ -82,6 +195,9 @@ sources:
     verdict_hint: EVAL_ONLY
     trust_tier: T2
     project_id: deepeval
+    role: eval_metrics
+    unique_value: pytest-like metric assertions for LLM applications
+    overlap_policy: complementary
     expected_donor_value: task-completion and tool-correctness metrics
     collection_reason: Evaluation-only donor for task completion and step-efficiency metrics.
     upstream_ref: repository_metadata
@@ -105,6 +221,9 @@ sources:
     verdict_hint: TAKE_AS_DONOR
     trust_tier: T1
     project_id: playwright-python
+    role: browser_automation
+    unique_value: Python browser automation and testing harness
+    overlap_policy: primary
     expected_donor_value: browser execution patterns and safe automation
     collection_reason: Web-collection donor for browser execution and automation safety patterns.
     upstream_ref: repository_metadata
@@ -128,6 +247,9 @@ sources:
     verdict_hint: TAKE_AS_DONOR
     trust_tier: T1
     project_id: crawlee-python
+    role: crawl_escalation
+    unique_value: HTTP-first crawling with browser escalation patterns
+    overlap_policy: complementary
     expected_donor_value: HTTP-first crawling and browser escalation patterns
     collection_reason: Web-collection donor for HTTP-first escalation architecture and crawling workflows.
     upstream_ref: repository_metadata
@@ -151,6 +273,9 @@ sources:
     verdict_hint: SANDBOX
     trust_tier: T2
     project_id: omniroute
+    role: routing_reliability
+    unique_value: provider catalog, validation, and circuit-breaker patterns
+    overlap_policy: primary
     expected_donor_value: provider catalog and circuit-breaker patterns
     collection_reason: Routing donor for provider catalog and health-monitoring lessons only.
     upstream_ref: repository_metadata
@@ -174,6 +299,9 @@ sources:
     verdict_hint: TAKE_AS_DONOR
     trust_tier: T1
     project_id: hermes-studio
+    role: operator_ux_projection
+    unique_value: session dashboards, skills UI, memory UI, and agent workspace patterns
+    overlap_policy: primary
     expected_donor_value: session UX, skills UI, memory UI, and agent workspace patterns
     collection_reason: Operational UX donor for sessions, skills, memory, and coding-agent interface patterns.
     upstream_ref: repository_metadata
@@ -185,33 +313,10 @@ sources:
       include_topics: [sessions, skills, memory, ux]
       exclude_paths: [node_modules/**, "**/__pycache__/**"]
 
-  - id: aider
-    name: Aider
-    repository: https://github.com/Aider-AI/aider
-    enabled: true
-    canonical_status: proven
-    collection_status: eligible
-    category: context_efficiency
-    priority: 9
-    source_type: repository
-    verdict_hint: TAKE_AS_DONOR
-    trust_tier: T1
-    project_id: aider
-    expected_donor_value: repo-map and token-budget patterns
-    collection_reason: Coding-context donor for repository map and context-selection patterns.
-    upstream_ref: repository_metadata
-    topic_tags: [repo_map, token_budget, context_selection, coding_agent]
-    collect: [repository_metadata, readme, docs, releases, selected_source, tests]
-    trust_policy:
-      allowed_tiers: [T0, T1, T2, T3, T4]
-    filters:
-      include_topics: [repo_map, context_selection, token_budget]
-      exclude_paths: [node_modules/**, "**/__pycache__/**"]
-
   - id: hermes-agent
     name: Hermes Agent Compaction
     repository: null
-    enabled: true
+    enabled: false
     canonical_status: unresolved
     collection_status: blocked
     category: context_efficiency
@@ -234,7 +339,7 @@ sources:
   - id: compaction-provider
     name: Microsoft CompactionProvider
     repository: null
-    enabled: true
+    enabled: false
     canonical_status: unresolved
     collection_status: blocked
     category: context_efficiency
@@ -257,7 +362,7 @@ sources:
   - id: headroom
     name: Headroom
     repository: null
-    enabled: true
+    enabled: false
     canonical_status: unresolved
     collection_status: blocked
     category: context_efficiency
@@ -280,7 +385,7 @@ sources:
   - id: longllmlingua
     name: LongLLMLingua
     repository: https://github.com/microsoft/LongLLMLingua
-    enabled: true
+    enabled: false
     canonical_status: proven
     collection_status: sandbox
     category: context_efficiency
@@ -303,7 +408,7 @@ sources:
   - id: llmlingua-2
     name: LLMLingua-2
     repository: null
-    enabled: true
+    enabled: false
     canonical_status: unresolved
     collection_status: blocked
     category: context_efficiency
@@ -326,7 +431,7 @@ sources:
   - id: selective-context
     name: Selective Context
     repository: null
-    enabled: true
+    enabled: false
     canonical_status: unresolved
     collection_status: blocked
     category: evaluation
@@ -349,7 +454,7 @@ sources:
   - id: pctoolkit
     name: PCToolkit
     repository: null
-    enabled: true
+    enabled: false
     canonical_status: unresolved
     collection_status: blocked
     category: evaluation
@@ -372,7 +477,7 @@ sources:
   - id: openhands-compaction
     name: OpenHands Compaction
     repository: null
-    enabled: true
+    enabled: false
     canonical_status: unresolved
     collection_status: blocked
     category: failure_lessons
@@ -395,7 +500,7 @@ sources:
   - id: letta-compaction
     name: Letta Compaction
     repository: null
-    enabled: true
+    enabled: false
     canonical_status: unresolved
     collection_status: blocked
     category: failure_lessons
@@ -418,7 +523,7 @@ sources:
   - id: cline-compaction
     name: Cline Compaction
     repository: null
-    enabled: true
+    enabled: false
     canonical_status: unresolved
     collection_status: blocked
     category: failure_lessons
@@ -441,7 +546,7 @@ sources:
   - id: scrapling
     name: Scrapling
     repository: null
-    enabled: true
+    enabled: false
     canonical_status: unresolved
     collection_status: blocked
     category: web_collection
@@ -464,7 +569,7 @@ sources:
   - id: crawl4ai
     name: Crawl4AI
     repository: null
-    enabled: true
+    enabled: false
     canonical_status: unresolved
     collection_status: blocked
     category: web_collection
@@ -487,7 +592,7 @@ sources:
   - id: stagehand
     name: Stagehand
     repository: null
-    enabled: true
+    enabled: false
     canonical_status: unresolved
     collection_status: blocked
     category: web_collection
@@ -510,7 +615,7 @@ sources:
   - id: browser-use
     name: Browser Use
     repository: null
-    enabled: true
+    enabled: false
     canonical_status: unresolved
     collection_status: blocked
     category: web_collection
@@ -533,7 +638,7 @@ sources:
   - id: autogpt
     name: AutoGPT
     repository: null
-    enabled: true
+    enabled: false
     canonical_status: unresolved
     collection_status: blocked
     category: failure_lessons

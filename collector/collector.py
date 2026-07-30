@@ -48,6 +48,9 @@ class SourceSpec:
     description: str
     update_strategy: str
     enabled: bool = True
+    role: str = "KEEP_REFERENCE"
+    unique_value: str = ""
+    overlap_policy: str = "reference_only"
     canonical_status: str = "proven"
     collection_status: str = "eligible"
     source_type: str = "repository"
@@ -85,6 +88,9 @@ class SourceSpec:
             "name": self.name,
             "repository": self.canonical_url,
             "enabled": self.enabled,
+            "role": self.role,
+            "unique_value": self.unique_value,
+            "overlap_policy": self.overlap_policy,
             "canonical_status": self.canonical_status,
             "collection_status": self.collection_status,
             "category": self.category,
@@ -220,6 +226,9 @@ def _make_source_spec(entry: Mapping[str, Any], *, priority: int) -> SourceSpec:
         description=str(entry.get("description", "")),
         update_strategy=str(entry.get("update_strategy", entry.get("collection_reason", ""))),
         enabled=bool(entry.get("enabled", True)),
+        role=str(entry.get("role", entry.get("verdict_hint", "KEEP_REFERENCE"))),
+        unique_value=str(entry.get("unique_value", entry.get("expected_donor_value", ""))),
+        overlap_policy=str(entry.get("overlap_policy", "reference_only")),
         canonical_status=canonical_status,
         collection_status=collection_status,
         source_type=str(entry.get("source_type", "repository")),
@@ -423,6 +432,7 @@ def validate_registry(sources: Iterable[SourceSpec], policy: FilterPolicy | None
         retry_delay_seconds=1,
     )
     seen_ids: set[str] = set()
+    seen_canonical_urls: dict[str, str] = {}
     duplicate_ids: list[str] = []
     invalid_sources: list[str] = []
     unresolved = 0
@@ -435,7 +445,19 @@ def validate_registry(sources: Iterable[SourceSpec], policy: FilterPolicy | None
         seen_ids.add(source.source_id)
         if source.enabled:
             enabled += 1
-        if source.canonical_status != "proven" or not source.canonical_url:
+            if not source.role or source.role == "KEEP_REFERENCE":
+                invalid_sources.append(source.source_id)
+            if not source.unique_value.strip():
+                invalid_sources.append(source.source_id)
+            if source.canonical_status != "proven" or not source.canonical_url:
+                unresolved += 1
+                invalid_sources.append(source.source_id)
+            elif source.canonical_url in seen_canonical_urls:
+                unresolved += 1
+                invalid_sources.extend([source.source_id, seen_canonical_urls[source.canonical_url]])
+            else:
+                seen_canonical_urls[source.canonical_url] = source.source_id
+        elif source.canonical_status != "proven" or not source.canonical_url:
             unresolved += 1
         if source.canonical_url and urlparse(source.canonical_url).netloc.lower() != "github.com":
             invalid_sources.append(source.source_id)
