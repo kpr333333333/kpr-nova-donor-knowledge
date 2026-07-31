@@ -1,0 +1,21 @@
+version: 1
+sources:
+  - id: prompt-engineering-guide
+    enabled: true
+    type: documentation
+    topics:
+      - prompt_engineering
+    status: initial_materialized
+    last_run_task_id: kpr-nova-donor-bounded-e2e-pipeline-v1
+    last_run_id: kpr-nova-donor-bounded-e2e-pipeline-v1-20260731T054133Z
+    discovered_items: 8
+    loaded_items: 3
+    provider: google-ai-studio
+    model_observed: gemini-3.6-flash
+    review_verdict: accepted
+    battle_evidence: sync_gate_only
+    source_url: https://github.com/dair-ai/Prompt-Engineering-Guide
+    source_version: 57673726396dd94acb23bdb1e67f27c78ee85a8e
+    notes:
+      - No live GitHub write occurred in the source run.
+      - Independent multi-model Battle is not verified.
