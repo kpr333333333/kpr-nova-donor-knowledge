@@ -1,52 +1,38 @@
-# NOVA DONOR KNOWLEDGE
+# Nova Donor Knowledge
 
-NOVA DONOR KNOWLEDGE is an external knowledge library for Nova that grows separately from Nova's main memory.
+This repository is a public donor knowledge library for Nova.
 
-It is a donor and research repository, not the operational Nova memory layer.
+It is not Nova main memory, and it must stay separate from:
 
-## Purpose
-
-This repository collects external AI and LLM research, architecture notes, coding practices, security knowledge, and Battle review findings that can inform Nova without becoming part of the core memory system.
-
-## Architecture
-
-```text
-External Sources
-↓
-Donor Repository
-↓
-Analysis
-↓
-Battle Review
-↓
-Nova Usage
-```
-
-## What belongs here
-
-- curated research sources
-- architectural patterns
-- engineering practices
-- security references
-- analysis notes and Battle outcomes
-
-## What does not belong here
-
-- Nova primary memory
-- Obsidian memory sync content
+- Nova memory
+- Obsidian sync content
 - TurboVec indexes
 - KPR Station runtime data
 
-## Current repository structure
+## Publication model
 
-- `sources/sources.yaml`
-- `sources/filter_policy.yaml`
-- `metadata/changelog.md`
-- `metadata/versions.yaml`
+The repository is read-heavy and PR-only for writes:
 
-## Working rules
+```text
+Sources
+→ Collector
+→ Gemini
+→ Review
+→ Battle when required
+→ Pull Request
+→ GitHub
+→ Nova reads
+```
 
-- keep the repository external to Nova memory
-- prefer curated references over bulk mirroring
-- record changes through metadata and version history
-- review findings before promoting anything to Nova usage
+## Published links
+
+- Source catalog: [metadata/sources.yaml](metadata/sources.yaml)
+- Donor index: [metadata/NOVA_DONOR_INDEX.json](metadata/NOVA_DONOR_INDEX.json)
+- First approved artifact: [review/approved/2026-07-31/donor-2026-07-31-prompt-engineering-guide-57673726396d/knowledge_card.md](review/approved/2026-07-31/donor-2026-07-31-prompt-engineering-guide-57673726396d/knowledge_card.md)
+- First run report: [reports/kpr_nova_donor_bounded_e2e_pipeline_v1_report.md](reports/kpr_nova_donor_bounded_e2e_pipeline_v1_report.md)
+- Battle report: [battle/reports/2026-07-31/donor-2026-07-31-prompt-engineering-guide-57673726396d/battle_report.md](battle/reports/2026-07-31/donor-2026-07-31-prompt-engineering-guide-57673726396d/battle_report.md)
+
+## Safety
+
+Do not store secrets, private station configuration, or Nova main-memory content here.
+This repository is for curated external donor knowledge only.

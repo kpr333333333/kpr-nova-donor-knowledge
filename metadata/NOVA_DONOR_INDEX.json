@@ -1,0 +1,18 @@
+{
+  "artifact_id": "donor-2026-07-31-prompt-engineering-guide-57673726396d",
+  "title": "Prompt Engineering Guide",
+  "topic": "prompt_engineering",
+  "knowledge_card_path": "review/approved/2026-07-31/donor-2026-07-31-prompt-engineering-guide-57673726396d/knowledge_card.md",
+  "battle_report_path": "battle/reports/2026-07-31/donor-2026-07-31-prompt-engineering-guide-57673726396d/battle_report.md",
+  "run_report_path": "reports/kpr_nova_donor_bounded_e2e_pipeline_v1_report.md",
+  "source_id": "prompt-engineering-guide",
+  "source_task_id": "kpr-nova-donor-bounded-e2e-pipeline-v1",
+  "source_run_id": "kpr-nova-donor-bounded-e2e-pipeline-v1-20260731T054133Z",
+  "provider": "google-ai-studio",
+  "model_observed": "gemini-3.6-flash",
+  "review_verdict": "accepted",
+  "battle_evidence": "sync_gate_only",
+  "artifact_status": "accepted",
+  "promotion_status": "not_promoted",
+  "sha256": "f9fd82317f850d5b8d3d2379afc99a24d17a36cb4beaf6d9433b643ef0115476"
+}
