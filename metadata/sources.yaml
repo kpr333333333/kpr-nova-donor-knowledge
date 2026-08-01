@@ -1,10 +1,23 @@
-version: 1
+schema_version: 1
+generated_at: 2026-08-01T11:12:10.5557952Z
+normalized_from: sources/sources.yaml
 sources:
   - id: prompt-engineering-guide
-    enabled: true
+    name: Prompt Engineering Guide
+    source_type: repository
     type: documentation
+    canonical_url: https://github.com/dair-ai/Prompt-Engineering-Guide
+    repository: https://github.com/dair-ai/Prompt-Engineering-Guide
+    source_url: https://github.com/dair-ai/Prompt-Engineering-Guide
+    source_version: 57673726396dd94acb23bdb1e67f27c78ee85a8e
+    repository_commit: 57673726396dd94acb23bdb1e67f27c78ee85a8e
+    enabled: true
+    category: context_efficiency
     topics:
       - prompt_engineering
+    trust_tier: T1
+    description: Prompt engineering, context engineering, RAG, and agent prompting guidance.
+    update_strategy: unknown
     status: initial_materialized
     last_run_task_id: kpr-nova-donor-bounded-e2e-pipeline-v1
     last_run_id: kpr-nova-donor-bounded-e2e-pipeline-v1-20260731T054133Z
@@ -14,8 +27,50 @@ sources:
     model_observed: gemini-3.6-flash
     review_verdict: accepted
     battle_evidence: sync_gate_only
-    source_url: https://github.com/dair-ai/Prompt-Engineering-Guide
-    source_version: 57673726396dd94acb23bdb1e67f27c78ee85a8e
+    canonical_status: proven
+    canonical_url_status: proven
+    collection_status: accepted
+    artifact_id: donor-2026-07-31-prompt-engineering-guide-57673726396d
+    project_id: prompt-engineering-guide
+    role: prompt_and_context_playbooks
+    unique_value: prompt engineering, context engineering, RAG, and agent prompting guidance
+    overlap_policy: primary
+    expected_donor_value: prompt engineering, context engineering, RAG, and agent prompting guidance
+    collection_reason: Broad prompt- and context-engineering donor for prompt design, structured context, and agent prompting patterns.
+    upstream_ref: repository_metadata
+    review_path: review/approved/2026-07-31/donor-2026-07-31-prompt-engineering-guide-57673726396d/knowledge_card.md
+    battle_report_path: battle/reports/2026-07-31/donor-2026-07-31-prompt-engineering-guide-57673726396d/battle_report.md
+    license_status: unknown
+    topic_tags:
+      - prompt_engineering
+      - context_engineering
+      - rag
+      - agents
+    collect:
+      - repository_metadata
+      - readme
+      - docs
+      - releases
+      - selected_source
+      - tests
+    trust_policy:
+      allowed_tiers:
+        - T0
+        - T1
+        - T2
+        - T3
+        - T4
+    filters:
+      include_topics:
+        - prompt_engineering
+        - context_engineering
+        - rag
+        - agents
+      exclude_paths:
+        - node_modules/**
+        - "**/__pycache__/**"
+    provenance_present: true
     notes:
       - No live GitHub write occurred in the source run.
       - Independent multi-model Battle is not verified.
+      - Normalized catalog entry for the approved donor artifact used by phase 2 coverage.

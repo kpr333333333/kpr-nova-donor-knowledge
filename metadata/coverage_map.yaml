@@ -1,0 +1,25 @@
+schema_version: 1
+generated_at: 2026-08-01T11:12:10.5557952Z
+topics:
+  prompt_engineering:
+    topic_name: Prompt Engineering
+    status: cataloged
+    coverage_score: null
+    coverage_score_reason: question inventory not yet defined
+    coverage_formula: null
+    known_artifacts:
+      - donor-2026-07-31-prompt-engineering-guide-57673726396d
+    missing_artifacts: []
+    priority: 1
+    artifact_count: 1
+    source_ids:
+      - prompt-engineering-guide
+    provenance:
+      source_id: prompt-engineering-guide
+      review_path: review/approved/2026-07-31/donor-2026-07-31-prompt-engineering-guide-57673726396d/knowledge_card.md
+      battle_report_path: battle/reports/2026-07-31/donor-2026-07-31-prompt-engineering-guide-57673726396d/battle_report.md
+    validation:
+      reference_resolution: PASS
+      path_validation: PASS
+      secret_scan: PASS
+      absolute_path_scan: PASS
