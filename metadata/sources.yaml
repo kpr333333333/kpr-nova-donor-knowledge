@@ -1,0 +1,24 @@
+schema_version: 1
+generated_at: 2026-08-01T11:12:10.5557952Z
+normalized_from: sources/sources.yaml
+sources:
+  - id: prompt-engineering-guide
+    name: Prompt Engineering Guide
+    source_type: repository
+    repository: https://github.com/dair-ai/Prompt-Engineering-Guide
+    repository_commit: 57673726396dd94acb23bdb1e67f27c78ee85a8e
+    enabled: true
+    category: context_efficiency
+    trust_tier: T1
+    collection_status: accepted
+    canonical_status: proven
+    artifact_id: donor-2026-07-31-prompt-engineering-guide-57673726396d
+    review_path: review/approved/2026-07-31/donor-2026-07-31-prompt-engineering-guide-57673726396d/knowledge_card.md
+    battle_report_path: battle/reports/2026-07-31/donor-2026-07-31-prompt-engineering-guide-57673726396d/battle_report.md
+    topic_tags:
+      - prompt_engineering
+      - context_engineering
+      - rag
+      - agents
+    provenance_present: true
+    notes: Normalized catalog entry for the approved donor artifact used by phase 2 coverage.

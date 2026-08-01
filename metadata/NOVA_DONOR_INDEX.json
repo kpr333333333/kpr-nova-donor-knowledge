@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-08-01T11:12:10.5557952Z",
+  "source_registry_path": "metadata/sources.yaml",
+  "coverage_map_path": "metadata/coverage_map.yaml",
+  "artifact_count": 1,
+  "unique_artifact_ids": true,
+  "duplicate_artifact_ids": [],
+  "valid_paths": [
+    "review/approved/2026-07-31/donor-2026-07-31-prompt-engineering-guide-57673726396d/knowledge_card.md",
+    "battle/reports/2026-07-31/donor-2026-07-31-prompt-engineering-guide-57673726396d/battle_report.md",
+    "metadata/sources.yaml",
+    "metadata/coverage_map.yaml"
+  ],
+  "artifacts": [
+    {
+      "artifact_id": "donor-2026-07-31-prompt-engineering-guide-57673726396d",
+      "source_id": "prompt-engineering-guide",
+      "source_name": "Prompt Engineering Guide",
+      "source_url": "https://github.com/dair-ai/Prompt-Engineering-Guide",
+      "source_commit": "57673726396dd94acb23bdb1e67f27c78ee85a8e",
+      "category": "context_efficiency",
+      "review": {
+        "path": "review/approved/2026-07-31/donor-2026-07-31-prompt-engineering-guide-57673726396d/knowledge_card.md",
+        "size": 920,
+        "sha256": "F9FD82317F850D5B8D3D2379AFC99A24D17A36CB4BEAF6D9433B643EF0115476"
+      },
+      "battle_report": {
+        "path": "battle/reports/2026-07-31/donor-2026-07-31-prompt-engineering-guide-57673726396d/battle_report.md",
+        "size": 773,
+        "sha256": "1C149DDF032E10CFA4D7D8BD3A8BF26F528C252DF5466B195A94606F8EB8F5E4"
+      },
+      "provenance_present": true,
+      "resolved": true,
+      "last_checked": "2026-08-01T11:12:10.5557952Z"
+    }
+  ]
+}
