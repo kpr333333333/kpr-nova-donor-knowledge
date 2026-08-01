@@ -5,16 +5,21 @@ sources:
   - id: prompt-engineering-guide
     name: Prompt Engineering Guide
     source_type: repository
+    canonical_url: https://github.com/dair-ai/Prompt-Engineering-Guide
     repository: https://github.com/dair-ai/Prompt-Engineering-Guide
     repository_commit: 57673726396dd94acb23bdb1e67f27c78ee85a8e
     enabled: true
     category: context_efficiency
     trust_tier: T1
+    description: Prompt engineering, context engineering, RAG, and agent prompting guidance.
+    update_strategy: unknown
     collection_status: accepted
     canonical_status: proven
+    canonical_url_status: proven
     artifact_id: donor-2026-07-31-prompt-engineering-guide-57673726396d
     review_path: review/approved/2026-07-31/donor-2026-07-31-prompt-engineering-guide-57673726396d/knowledge_card.md
     battle_report_path: battle/reports/2026-07-31/donor-2026-07-31-prompt-engineering-guide-57673726396d/battle_report.md
+    license_status: unknown
     topic_tags:
       - prompt_engineering
       - context_engineering

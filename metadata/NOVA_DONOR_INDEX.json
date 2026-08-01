@@ -3,9 +3,16 @@
   "generated_at": "2026-08-01T11:12:10.5557952Z",
   "source_registry_path": "metadata/sources.yaml",
   "coverage_map_path": "metadata/coverage_map.yaml",
+  "source_count": 1,
   "artifact_count": 1,
+  "unique_source_ids": true,
   "unique_artifact_ids": true,
+  "duplicate_source_ids": [],
   "duplicate_artifact_ids": [],
+  "reference_validation": "PASS",
+  "path_validation": "PASS",
+  "secret_scan": "PASS",
+  "absolute_path_scan": "PASS",
   "valid_paths": [
     "review/approved/2026-07-31/donor-2026-07-31-prompt-engineering-guide-57673726396d/knowledge_card.md",
     "battle/reports/2026-07-31/donor-2026-07-31-prompt-engineering-guide-57673726396d/battle_report.md",
@@ -32,7 +39,11 @@
       },
       "provenance_present": true,
       "resolved": true,
-      "last_checked": "2026-08-01T11:12:10.5557952Z"
+      "last_checked": "2026-08-01T11:12:10.5557952Z",
+      "reference_resolution": "PASS",
+      "path_validation": "PASS",
+      "secret_scan": "PASS",
+      "absolute_path_scan": "PASS"
     }
   ]
 }
