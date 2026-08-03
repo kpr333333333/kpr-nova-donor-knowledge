@@ -1,0 +1,8 @@
+bridge:
+  status_url: unknown
+  auth_mode: unknown
+  listener: 127.0.0.1:8787
+  expected_security_behavior:
+    unauthenticated_status_code: 401
+    authenticated_read_path: evidence_needed
+

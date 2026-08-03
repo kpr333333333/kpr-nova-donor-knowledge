@@ -1,0 +1,15 @@
+task_id: kpr-nova-donor-phase7-station-recovery-v1
+compatibility:
+  bridge:
+    current: unknown
+    future: recovery_draft_only
+  runner:
+    current: unknown
+    future: recovery_draft_only
+  console:
+    current: observed_freellmapi_surface
+    future: evidence_needed_for_separate_console
+  memory:
+    current: unknown
+    future: recovery_draft_only
+

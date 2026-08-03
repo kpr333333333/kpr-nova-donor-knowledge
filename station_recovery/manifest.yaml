@@ -1,0 +1,26 @@
+task_id: kpr-nova-donor-phase7-station-recovery-v1
+checkpoint: 2
+layer: recovery
+version: unknown
+status: READY_FOR_RECOVERY_DRILL_APPROVAL
+source_of_truth:
+  - reports/phase7_station_inventory.md
+  - reports/phase7_component_matrix.yaml
+  - reports/phase7_unknowns_and_conflicts.md
+observed_station:
+  bridge_listener: 127.0.0.1:8787
+  bridge_auth_probe: "401 Unauthorized on unauthenticated status read"
+  console_surface: FreeLLMAPI
+  independent_station_console_repo: unknown
+  runner_task_specific_evidence: unknown
+recovery_constraints:
+  no_production_restart: true
+  no_configuration_changes: true
+  no_secret_extraction: true
+  no_battle_restoration: true
+  no_provider_reconfiguration: true
+  no_nova_instructions_changes: true
+evidence_needed_for_next_step:
+  - authenticated Bridge read path
+  - task-specific Runner report
+  - isolated recovery drill approval

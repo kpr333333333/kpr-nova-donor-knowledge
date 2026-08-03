@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Station manifest",
+  "type": "object",
+  "required": ["task_id", "checkpoint", "status"],
+  "properties": {
+    "task_id": { "type": "string" },
+    "checkpoint": { "type": ["integer", "string"] },
+    "status": { "type": "string" },
+    "version": { "type": ["string", "null"] }
+  },
+  "additionalProperties": true
+}
+

@@ -1,0 +1,31 @@
+task_id: kpr-nova-donor-phase7-station-recovery-v1
+checkpoint: 2
+components:
+  bridge:
+    status: live
+    evidence: "127.0.0.1:8787 listener; unauthenticated status probe returns 401"
+    path: unknown
+  runner:
+    status: evidence_needed
+    evidence: "no task-specific Runner run materialized for this checkpoint"
+    path: unknown
+  public_status_mirror:
+    status: live
+    evidence: "Public_Status folder present"
+    path: Public_Status/
+  freellmapi_console_surface:
+    status: live
+    evidence: "README, package.json, desktop package, dashboard start script"
+    path: freellmapi/
+  independent_station_console:
+    status: unknown
+    evidence: "not directly identified"
+    path: unknown
+  donor_runtime_repo:
+    status: live
+    evidence: "runtime docs, control_api.py, state.json present"
+    path: kpr-nova-donor-knowledge/
+  bridge_authenticated_read:
+    status: evidence_needed
+    evidence: "unauthenticated read produced 401"
+    path: unknown
