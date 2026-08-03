@@ -13,5 +13,7 @@ Required evidence checks:
 - inventory reports cited
 - Bridge 401 recorded as expected security behavior
 - separate station console marked unknown
+- freshness check: only current checkpoint evidence may support approval
+- stale checkpoint check: stale evidence must not be promoted to PASS
+- retry ceiling check: do not exceed the approval-gated retry limit
 - no secrets recorded
-
