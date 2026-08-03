@@ -1,10 +1,14 @@
 task_id: kpr-nova-donor-phase7-station-recovery-v1
 checkpoint: 2
 status: READY_FOR_RECOVERY_DRILL_APPROVAL
+verification_controls:
+  freshness:
+    checkpoint_artifacts_only: true
+  retry_policy:
+    ceiling_per_checkpoint: 1
 latest_verified:
   bridge_listener: 127.0.0.1:8787
   bridge_auth_probe: 401
   console_surface: FreeLLMAPI
   runner_report: unknown
   independent_station_console: unknown
-

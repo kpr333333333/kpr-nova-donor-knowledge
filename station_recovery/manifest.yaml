@@ -3,6 +3,13 @@ checkpoint: 2
 layer: recovery
 version: unknown
 status: READY_FOR_RECOVERY_DRILL_APPROVAL
+verification_controls:
+  freshness:
+    checkpoint_artifacts_only: true
+    stale_evidence_cannot_pass: true
+  retry_policy:
+    ceiling_per_checkpoint: 1
+    approval_gated: true
 source_of_truth:
   - station_recovery/reports/phase7_station_inventory.md
   - station_recovery/reports/phase7_component_matrix.yaml
