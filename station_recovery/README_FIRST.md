@@ -11,9 +11,9 @@ Checkpoint 2 scope:
 - do not add Nova Instructions changes
 
 Evidence used:
-- `reports/phase7_station_inventory.md`
-- `reports/phase7_component_matrix.yaml`
-- `reports/phase7_unknowns_and_conflicts.md`
+- `station_recovery/reports/phase7_station_inventory.md`
+- `station_recovery/reports/phase7_component_matrix.yaml`
+- `station_recovery/reports/phase7_unknowns_and_conflicts.md`
 
 Observed facts:
 - Bridge listener exists on `127.0.0.1:8787`

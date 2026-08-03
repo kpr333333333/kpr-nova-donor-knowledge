@@ -4,9 +4,9 @@ layer: recovery
 version: unknown
 status: READY_FOR_RECOVERY_DRILL_APPROVAL
 source_of_truth:
-  - reports/phase7_station_inventory.md
-  - reports/phase7_component_matrix.yaml
-  - reports/phase7_unknowns_and_conflicts.md
+  - station_recovery/reports/phase7_station_inventory.md
+  - station_recovery/reports/phase7_component_matrix.yaml
+  - station_recovery/reports/phase7_unknowns_and_conflicts.md
 observed_station:
   bridge_listener: 127.0.0.1:8787
   bridge_auth_probe: "401 Unauthorized on unauthenticated status read"

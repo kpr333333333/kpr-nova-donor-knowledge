@@ -1,0 +1,95 @@
+task_id: kpr-nova-donor-phase7-station-recovery-v1
+checkpoint: 1
+status: READY_FOR_RECOVERY_LAYER_BUILD_APPROVAL
+date: "2026-08-03"
+components:
+  - component: bridge_listener
+    kind: bridge
+    status: LIVE
+    location: "127.0.0.1:8787"
+    evidence: "PID 8652; python.exe; start_bridge_explicit.py"
+    notes: "Listener is up and bound to localhost."
+  - component: bridge_status_endpoint
+    kind: bridge
+    status: MISSING_EVIDENCE
+    location: "http://127.0.0.1:8787/v1/status"
+    evidence: "Unauthenticated probe returned 401 Unauthorized"
+    notes: "Authenticated read path is not confirmed in this checkpoint."
+  - component: public_status_index
+    kind: station_status
+    status: LIVE
+    location: "Public_Status/INDEX.md"
+    evidence: "Index file present and readable"
+    notes: "Read-only public mirror for station surfaces."
+  - component: controller_card
+    kind: station_status
+    status: LIVE
+    location: "Public_Status/KPR_CONTROLLER_CARD.json"
+    evidence: "task_id is none; status is done"
+    notes: "No active controller task is currently exposed."
+  - component: live_execution_status
+    kind: station_status
+    status: LIVE
+    location: "Public_Status/KPR_LIVE_EXECUTION_STATUS.json"
+    evidence: "active=false; task_id=none; stage=idle"
+    notes: "Station execution surface is idle."
+  - component: agent_status
+    kind: station_status
+    status: LIVE
+    location: "Public_Status/KPR_AGENT_STATUS.json"
+    evidence: "task_id=none; agent_status=unknown"
+    notes: "No active agent binding exposed."
+  - component: task_queue
+    kind: station_status
+    status: STALE
+    location: "Public_Status/KPR_TASK_QUEUE_STATUS.md"
+    evidence: "Mirrors older task kpr-nova3-capability-closure-v1-phase2"
+    notes: "Queue surface is valid but not current for this checkpoint."
+  - component: provider_status
+    kind: station_status
+    status: LIVE
+    location: "Public_Status/KPR_PROVIDER_STATUS.md"
+    evidence: "Codex CLI, Groq STT, Google AI Studio, Mistral, Cloudflare Workers AI, OpenRouter, Kilo Gateway present"
+    notes: "Provider surface is read-only summary only."
+  - component: recovery_status
+    kind: station_status
+    status: LIVE
+    location: "Public_Status/KPR_RECOVERY_STATUS.md"
+    evidence: "recovery kit ready / confirmed"
+    notes: "Recovery assets are present in the station mirror."
+  - component: freellmapi_dashboard
+    kind: console
+    status: LIVE
+    location: "freellmapi/"
+    evidence: "README.md and start-freellmapi-dashboard.ps1 present"
+    notes: "Observed as the available console surface in this checkpoint."
+  - component: freellmapi_desktop
+    kind: console
+    status: LIVE
+    location: "freellmapi/desktop/"
+    evidence: "desktop/package.json present; app name freellmapi-desktop"
+    notes: "Desktop shell exists as a separate console entrypoint."
+  - component: donor_runtime
+    kind: runtime
+    status: LIVE
+    location: "kpr-nova-donor-knowledge/runtime/"
+    evidence: "runtime docs, control_api.py, evidence.py, state.json present"
+    notes: "Runtime layer exists, but the current task checkpoint is inventory only."
+  - component: donor_runtime_state
+    kind: runtime
+    status: LIVE
+    location: "kpr-nova-donor-knowledge/runtime/state.json"
+    evidence: "pipeline_status=idle; control_plane task staged"
+    notes: "State file is current, but the staged task is unrelated to this checkpoint."
+  - component: runner_evidence_for_checkpoint
+    kind: runner
+    status: MISSING_EVIDENCE
+    location: "outputs/codex_jobs/<task_id>/<run_id>"
+    evidence: "No task-specific Runner run materialized for this checkpoint"
+    notes: "Existing report artifacts are unrelated to phase7 inventory."
+  - component: separate_kpr_console_codebase
+    kind: console
+    status: UNKNOWN
+    location: null
+    evidence: "No dedicated KPR Station Console codebase was directly identified in the accessible files"
+    notes: "Only FreeLLMAPI console entrypoints were observed."
