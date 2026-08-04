@@ -1,11 +1,17 @@
 task_id: kpr-nova-donor-phase7-station-recovery-v1
 checkpoint: 2
 status: READY_FOR_RECOVERY_DRILL_APPROVAL
+captured_at: 2026-08-03T11:05:09.088072-04:00
+current_observation_time: 2026-08-03T23:02:24.6907698-04:00
 verification_controls:
   freshness:
     checkpoint_artifacts_only: true
+    freshness_rule: current_checkpoint_artifacts_only
+    freshness_status: eligible
   retry_policy:
     ceiling_per_checkpoint: 1
+    scope: current_checkpoint_and_active_task_run
+    task_id_change_resets_counter: false
 latest_verified:
   bridge_listener: 127.0.0.1:8787
   bridge_auth_probe: 401

@@ -1,5 +1,5 @@
 task_id: kpr-nova-donor-phase7-station-recovery-v1
-generated_at: '2026-08-03T17:28:51Z'
+generated_at: '2026-08-04T03:03:56Z'
 base_commit: 21e892930bba08cae20f9513e40b1dc72d755820
 branch: agent/phase7-station-recovery-v1
 algorithm: SHA256
@@ -29,7 +29,7 @@ entries:
 - path: station_recovery/checkpoints/checkpoint_manifest.schema.json
   sha256: 84181647BA7BD667677FE43310B34546076729F100F8EFDFBB6085CE2DE56125
 - path: station_recovery/checkpoints/latest_verified.example.yaml
-  sha256: 1729DA12482AFD6FB35494502B59E7A2F95E574C37485D37BB209276ADE2697B
+  sha256: 63B667D377FFF56BA47BE509C428BC59558694A1D01FCE6EC2FB2F449F1B221B
 - path: station_recovery/configuration_examples/bridge.example.yaml
   sha256: 0C761D43E43FBAFB7A2312D3A19354333DAA391E72A86829566ACB50C149ACEC
 - path: station_recovery/configuration_examples/console.example.yaml
@@ -69,7 +69,7 @@ entries:
 - path: station_recovery/installation/runner.md
   sha256: 4F2B5673C4885F02F145EDF5D8E810B988460085A6FB5EF4696B0913512B1B9F
 - path: station_recovery/manifest.yaml
-  sha256: FB9A97F0F13205D605E2FE24A139AC14B293BF431BDED9206B8A2B46386689B9
+  sha256: 8733DB7AD6225830FFE205820854FE3E727FAD904D1553D7AA9A343C8DB52C54
 - path: station_recovery/README_FIRST.md
   sha256: 290F271128AEB6A42CC46FB8C448532566BBD21CB46E9E3FB05B9DDF6C87C42E
 - path: station_recovery/recovery_playbooks/battle_recovery.md
@@ -79,7 +79,7 @@ entries:
 - path: station_recovery/recovery_playbooks/codex_mimo_hermes_recovery.md
   sha256: EFCF61BB56E751F461FAB828514C974D3DBBE8E954F0E6CA092755FED1CDFB91
 - path: station_recovery/recovery_playbooks/console_recovery.md
-  sha256: F02D39E467AD0DECCD8B934CE9E878A509E486244A6B616E191B0AA04429D084
+  sha256: 6A92B657DE735BF05DE3E28D2C7215EEABCE954ECB96F804399C7CBA283DC778
 - path: station_recovery/recovery_playbooks/donor_runtime_recovery.md
   sha256: 0ECB3875E8CE803CDA4E938D9F315A827EA6195DBB0078DCFB3149449661C753
 - path: station_recovery/recovery_playbooks/freellmapi_chat2api_recovery.md
@@ -131,13 +131,13 @@ entries:
 - path: station_recovery/verification/component_health_matrix.yaml
   sha256: E83F865B2A5E26C358F7FE644D5C50B19C838E3EA7FCB3FD59C564E38635B974
 - path: station_recovery/verification/live_state_verification.md
-  sha256: AD7DE157CBC6994AD242CC6C97F6C988718E07CF76CF6E8A940ECACC6054C67F
+  sha256: 7DEB1B6B521321889EFDE286F8D4F467305138E7E736C3C3FCFA9E035797AE8C
 - path: station_recovery/verification/negative_checks.md
   sha256: 0EE98503A6E24B6F9A8AD1AB876CBFE51A25474DC2C5C56682E1D47092EA7E51
 - path: station_recovery/verification/startup_orientation.md
   sha256: 64DFFD14891B3F453A2C08698D562191478BDCB42D7D9BFC42C42D56E4152EC6
 - path: station_recovery/verification/verification_suite.md
-  sha256: 612421AC335AE807E447F0E1CE9F1C46B8A108AC7725C145FB2657700A35009B
+  sha256: 8D038A7F9B993C250B0B957829E16C97FFDF8699D4834ABC3BC167859473CFFD
 - path: station_recovery/versions/compatibility_matrix.yaml
   sha256: 096BE2F83FD6F1FE45AFE3F7114D99A0C8835D4549D524C6C95A5A0C828B5332
 - path: station_recovery/versions/recovery_layer_version.yaml
