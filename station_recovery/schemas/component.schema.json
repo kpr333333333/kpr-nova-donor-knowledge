@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Station component",
+  "type": "object",
+  "required": ["component", "status"],
+  "properties": {
+    "component": { "type": "string" },
+    "status": { "type": "string" },
+    "evidence": { "type": ["string", "null"] },
+    "path": { "type": ["string", "null"] }
+  },
+  "additionalProperties": true
+}
+

@@ -1,0 +1,7 @@
+recovery_layer_version: phase7-draft
+task_id: kpr-nova-donor-phase7-station-recovery-v1
+checkpoint: 2
+status: READY_FOR_RECOVERY_DRILL_APPROVAL
+notes:
+  - version is provisional until the drill phase
+

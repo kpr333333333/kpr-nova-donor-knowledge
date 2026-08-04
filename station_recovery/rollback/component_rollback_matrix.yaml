@@ -1,0 +1,14 @@
+task_id: kpr-nova-donor-phase7-station-recovery-v1
+checkpoint: 2
+matrix:
+  bridge:
+    rollback: future_drill_only
+  console:
+    rollback: future_drill_only
+  runner:
+    rollback: future_drill_only
+  memory:
+    rollback: future_drill_only
+  battle:
+    rollback: future_drill_only
+

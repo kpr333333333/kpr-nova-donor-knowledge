@@ -1,0 +1,8 @@
+provider_routes:
+  google_ai_studio: evidence_needed
+  groq_stt: present
+  free_llm_api: present
+  routellm: unknown
+  workweave: unknown
+  battle: evidence_needed
+

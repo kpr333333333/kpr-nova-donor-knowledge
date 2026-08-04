@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Live verification",
+  "type": "object",
+  "required": ["bridge_listener", "bridge_auth_probe", "console_surface"],
+  "properties": {
+    "bridge_listener": { "type": "string" },
+    "bridge_auth_probe": { "type": ["string", "integer"] },
+    "console_surface": { "type": "string" },
+    "runner_report": { "type": ["string", "null"] }
+  },
+  "additionalProperties": true
+}
+

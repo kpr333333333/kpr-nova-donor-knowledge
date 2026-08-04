@@ -1,0 +1,19 @@
+task_id: kpr-nova-donor-phase7-station-recovery-v1
+checkpoint: 2
+matrix:
+  bridge:
+    health: partial
+    reason: listener present, auth path not yet verified
+  console:
+    health: partial
+    reason: FreeLLMAPI surface observed, separate station console unknown
+  runner:
+    health: unknown
+    reason: task-specific evidence missing
+  memory:
+    health: unknown
+    reason: paths not directly verified
+  battle:
+    health: unavailable
+    reason: no restoration in this checkpoint
+

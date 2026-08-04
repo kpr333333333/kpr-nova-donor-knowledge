@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Startup index",
+  "type": "object",
+  "required": ["task_id", "checkpoint", "minimum_startup_set"],
+  "properties": {
+    "task_id": { "type": "string" },
+    "checkpoint": { "type": ["integer", "string"] },
+    "minimum_startup_set": {
+      "type": "array",
+      "items": { "type": "string" }
+    }
+  },
+  "additionalProperties": true
+}
+

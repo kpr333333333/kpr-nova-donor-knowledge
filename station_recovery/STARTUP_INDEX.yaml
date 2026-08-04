@@ -1,0 +1,21 @@
+task_id: kpr-nova-donor-phase7-station-recovery-v1
+checkpoint: 2
+status: READY_FOR_RECOVERY_DRILL_APPROVAL
+minimum_startup_set:
+  - README_FIRST.md
+  - manifest.yaml
+  - architecture/station_overview.md
+  - architecture/current_state_template.yaml
+  - checkpoints/latest_verified.example.yaml
+  - verification/startup_orientation.md
+  - verification/live_state_verification.md
+startup_order:
+  - orientation_from_recovery_layer
+  - expected_station_map
+  - live_checks
+  - mismatch_report
+  - verdict
+notes:
+  - "STARTUP_INDEX only describes the recovery-layer bootstrap order."
+  - "It must not be treated as current runtime PASS."
+

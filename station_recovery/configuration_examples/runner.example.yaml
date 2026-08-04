@@ -1,0 +1,8 @@
+runner:
+  task_id: unknown
+  run_id: unknown
+  report_path: unknown
+  worktree: unknown
+  checkpoint: 2
+  mode: read_only_inventory_or_drill
+

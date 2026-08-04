@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Phase 7 checkpoint manifest",
+  "type": "object",
+  "required": ["task_id", "checkpoint", "status", "source_of_truth"],
+  "properties": {
+    "task_id": { "type": "string" },
+    "checkpoint": { "type": ["integer", "string"] },
+    "status": { "type": "string" },
+    "source_of_truth": {
+      "type": "array",
+      "items": { "type": "string" }
+    }
+  },
+  "additionalProperties": true
+}
+
